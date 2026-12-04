@@ -15,6 +15,14 @@ export const TESTIDS = {
     user: "header-user",
     logout: "logout-button",
   },
+  dashboard: {
+    totalBalance: "total-balance",
+    accountCard: (id: string) => `account-card-${id}`,
+    accountsError: "accounts-error",
+    transactionsError: "transactions-error",
+    txRow: (id: string) => `txn-row-${id}`,
+    txStatus: (id: string) => `txn-status-${id}`,
+  },
   login: {
     username: "login-username",
     password: "login-password",

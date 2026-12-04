@@ -314,13 +314,6 @@
     width: 100%;
     gap: 1rem;
   }
-  .ghost-button span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
 }
 
 /* ---------- Buttons (links styled as buttons) ---------- */
@@ -802,5 +795,203 @@ code {
   }
   .auth-layout {
     padding-top: 2rem;
+  }
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem 0;
+}
+.dash-greeting {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+}
+.dash-summary h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+.dash-total {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 85;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.dash-total--loading {
+  color: var(--surface-2);
+}
+.dash-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.dash-accounts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.account-card {
+  padding: 1.25rem;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(8px);
+}
+.account-card--credit {
+  background:
+    linear-gradient(135deg, rgb(62 230 168 / 0.1), transparent 60%),
+    var(--glass);
+}
+.account-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.account-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.account-last4 {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.account-balance {
+  margin: 1.5rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.account-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.badge--active,
+.badge--completed {
+  color: var(--mint-text);
+}
+.badge--pending {
+  color: var(--amber);
+}
+.badge--failed,
+.badge--frozen {
+  color: var(--coral);
+}
+.dash-transactions h2 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+}
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.tx-table th,
+.tx-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.tx-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tx-table th {
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--glass);
+}
+.tx-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tx-table .muted {
+  color: var(--text-muted);
+}
+.amount-in {
+  color: var(--mint-text);
+}
+.skeleton-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.skeleton-table {
+  display: grid;
+  gap: 0.5rem;
+}
+.skeleton {
+  display: block;
+  min-height: 9rem;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.skeleton-table .skeleton {
+  min-height: 2.75rem;
+  border-radius: var(--radius-md);
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 860px) {
+  .dash-accounts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Header: keep labels on one line; icon-only buttons when space is tight. */
+.main-nav a,
+.ghost-button,
+.header-user {
+  white-space: nowrap;
+}
+@media (max-width: 1180px) {
+  .ghost-button {
+    width: 2.25rem;
+    justify-content: center;
+    padding: 0;
+  }
+  .ghost-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
   }
 }

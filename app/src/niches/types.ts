@@ -1,3 +1,5 @@
+import type { SeedData } from "@/data/fintech";
+
 export const NICHE_IDS = ["fintech", "ecommerce", "saas"] as const;
 export type NicheId = (typeof NICHE_IDS)[number];
 
@@ -28,4 +30,6 @@ export interface Skin {
     tagline: string;
   };
   copy: Record<CopyKey, string>;
+  /** Deterministic practice data for this skin. */
+  seed: SeedData;
 }

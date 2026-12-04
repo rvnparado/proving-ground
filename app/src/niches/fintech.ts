@@ -1,3 +1,4 @@
+import { FINTECH_SEED } from "@/data/fintech";
 import type { Skin } from "./types";
 
 export const fintech: Skin = {
@@ -16,4 +17,5 @@ export const fintech: Skin = {
     "nav.app": "Kaha Bank",
     "nav.playground": "Playground",
   },
+  seed: FINTECH_SEED,
 };
