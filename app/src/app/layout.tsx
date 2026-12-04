@@ -11,6 +11,7 @@ import { MotionProvider } from "@/components/shell/MotionProvider";
 import { ToastProvider } from "@/components/shell/Toast";
 import { getSkin } from "@/niches";
 import { COOKIE, readMotion, readNiche, readTheme } from "@/lib/prefs";
+import { readSession, SESSION_COOKIE } from "@/lib/session";
 import { TESTIDS } from "@/lib/testids";
 
 export const metadata: Metadata = {
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const theme = readTheme(store.get(COOKIE.theme)?.value);
   const motion = readMotion(store.get(COOKIE.motion)?.value);
   const skin = getSkin(readNiche(store.get(COOKIE.niche)?.value));
+  const user = readSession(store.get(SESSION_COOKIE)?.value);
 
   return (
     <html lang="en" data-theme={theme} data-motion={motion} data-niche={skin.id}>
@@ -32,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider motion={motion}>
           <ToastProvider>
-            <Header skin={skin} theme={theme} />
+            <Header skin={skin} theme={theme} userName={user?.displayName ?? null} />
             <div id="main" className="site-main">
               {children}
             </div>

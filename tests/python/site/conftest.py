@@ -1,10 +1,14 @@
 """Builder-only helpers for the site smoke tests (marker: site)."""
 
+import re
+
 import pytest
 from playwright.sync_api import Page
 
+EXPECTED_HTTP_ERROR = re.compile(r"status of (401|403|422) ")
+
 # Every public page. Later tasks append their routes here.
-PUBLIC_PAGES = ["/", "/learn", "/learn/module-00", "/login", "/playground/dynamic"]
+PUBLIC_PAGES = ["/", "/learn", "/learn/module-00", "/login", "/signup", "/playground/dynamic"]
 
 
 @pytest.fixture(params=PUBLIC_PAGES)
@@ -20,7 +24,14 @@ def console_errors(page: Page):
     to learners, so they are bugs even when the visible assertions pass.
     """
     errors: list[str] = []
-    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+
+    def on_console(msg):
+        # 401/403/422 are deliberate API answers (wrong password, locked user,
+        # invalid form); Chrome logs them, but they are not bugs. 404/500 are.
+        if msg.type == "error" and not EXPECTED_HTTP_ERROR.search(msg.text):
+            errors.append(msg.text)
+
+    page.on("console", on_console)
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     yield errors
     assert errors == [], f"Console errors: {errors}"
