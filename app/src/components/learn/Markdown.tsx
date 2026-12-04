@@ -37,6 +37,10 @@ const components: Components = {
       </a>
     );
   },
+  input(props) {
+    // GitHub-style "- [ ]" checklists render as read-only checkboxes.
+    return <input {...props} aria-label="Checklist item" data-testid="lesson-checklist-item" />;
+  },
   table({ children }) {
     return (
       <div className="table-wrap">

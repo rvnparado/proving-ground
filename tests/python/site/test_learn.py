@@ -24,7 +24,7 @@ def test_module_page_renders_markdown(page: Page, n: int):
     expect(page.get_by_role("heading", level=1)).to_contain_text(f"Module {n}")
     lesson = page.get_by_role("article")
     expect(lesson.get_by_role("table").first).to_be_visible()
-    expect(lesson.locator("pre code").first).to_be_visible()
+    expect(lesson.locator("pre code").filter(visible=True).first).to_be_visible()
     expect(page.get_by_role("region", name="Ticket")).to_be_visible()
     expect(page.get_by_role("region", name="Manual test case")).to_be_visible()
     expect(page.get_by_role("region", name="Your turn")).to_be_visible()
