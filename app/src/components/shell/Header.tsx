@@ -3,6 +3,7 @@ import type { Skin } from "@/niches/types";
 import { t } from "@/niches";
 import type { Theme } from "@/lib/prefs";
 import { TESTIDS } from "@/lib/testids";
+import { LogoutButton } from "./LogoutButton";
 import { NicheSwitcher } from "./NicheSwitcher";
 import { ResetButton } from "./ResetButton";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,7 +14,7 @@ const NAV = [
   { key: "playground", href: "/playground/dynamic", copy: "nav.playground" },
 ] as const;
 
-export function Header({ skin, theme }: { skin: Skin; theme: Theme }) {
+export function Header({ skin, theme, userName }: { skin: Skin; theme: Theme; userName: string | null }) {
   return (
     <header className="site-header">
       <p className="practice-badge" data-testid={TESTIDS.shell.badge}>
@@ -26,15 +27,23 @@ export function Header({ skin, theme }: { skin: Skin; theme: Theme }) {
         </Link>
         <nav aria-label="Main" className="main-nav">
           {NAV.map((item) => (
-            <Link key={item.key} href={item.href} data-testid={TESTIDS.shell.nav(item.key)}>
+            <Link
+              key={item.key}
+              href={item.key === "app" && userName ? "/dashboard" : item.href} data-testid={TESTIDS.shell.nav(item.key)}>
               {t(skin, item.copy)}
             </Link>
           ))}
         </nav>
         <div className="header-controls">
+          {userName && (
+            <p className="header-user" data-testid={TESTIDS.shell.user}>
+              {userName}
+            </p>
+          )}
           <NicheSwitcher current={skin.id} />
           <ResetButton />
           <ThemeToggle initial={theme} />
+          {userName && <LogoutButton />}
         </div>
       </div>
     </header>

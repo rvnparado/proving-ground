@@ -284,3 +284,8 @@ Branch: `docs/readme-launch`.
 - [ ] **Step 5:** README: what it is, screenshot, quick start (Windows first), module map, roadmap (link `later` Issues), license MIT, practice-site disclaimer.
 - [ ] **Step 6:** Commit, ask, push, PR. After merge, Rod turns on branch protection (require PR + check `e2e`).
 - [ ] **Step 7: §11 sweep** — tick each DoD item with evidence. Rod's own attempts (DoD item 5) are Rod's work and are reported as open, not done by Claude.
+
+## Notes found during execution
+
+- **Next.js route announcer** (Task 3): every page has a hidden `<div role="alert" id="__next-route-announcer__">`. A bare `page.get_by_role("alert")` hits strict mode (2 elements). Module 1 must teach this: scope to the form's region, filter by text, or use the test ID.
+- **Playwright MCP** isn't loaded in the session that started outside the repo; visual checks for Tasks 2–5 used the desktop app's built-in browser instead.
