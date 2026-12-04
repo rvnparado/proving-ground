@@ -23,6 +23,13 @@ export const TESTIDS = {
     txRow: (id: string) => `txn-row-${id}`,
     txStatus: (id: string) => `txn-status-${id}`,
   },
+  playground: {
+    loadData: "playground-load-data",
+    results: "playground-results",
+    showNotification: "playground-show-notification",
+    submit: "playground-submit",
+    submitResult: "playground-submit-result",
+  },
   login: {
     username: "login-username",
     password: "login-password",
