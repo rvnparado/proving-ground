@@ -1,0 +1,32 @@
+/** The 11-module course map (spec §8). v1 publishes modules 0–3. */
+export interface ModuleMeta {
+  n: number;
+  slug: string; // "module-00"
+  title: string;
+  summary: string;
+  available: boolean;
+}
+
+const LIST: [string, string][] = [
+  ["Setup and your first test", "Install Python and VS Code, run a test, record one with codegen, open a trace."],
+  ["Locators and actions", "Find fields and buttons the way a user would, then type, click and choose."],
+  ["Assertions", "Turn the Expected result column into checks the test makes for you."],
+  ["Waits and dynamic content", "Handle spinners, slow data and late buttons without ever using sleep."],
+  ["Tricky UI", "OTP modals, iframes, new tabs, uploads, downloads, dialogs and hover."],
+  ["Organising tests", "Page objects, fixtures and test data that stay readable as the suite grows."],
+  ["End-to-end business flows", "Transfer funds, then filter, sort and page through transactions."],
+  ["API testing and network mocking", "Call the API directly and fake slow, empty or failing responses."],
+  ["Debugging and flaky tests", "Read a trace, find the race, and fix it for good."],
+  ["Continuous integration", "Run the suite on every pull request with GitHub Actions."],
+  ["AI-assisted testing", "Let an AI write a test, then review it like a senior tester would."],
+];
+
+export const MODULES: ModuleMeta[] = LIST.map(([title, summary], n) => ({
+  n,
+  slug: `module-${String(n).padStart(2, "0")}`,
+  title,
+  summary,
+  available: n <= 3,
+}));
+
+export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/rvnparado/proving-ground";
