@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, MotionConfigContext } from "motion/react";
+import { useContext } from "react";
 
 const STEPS = [
   {
@@ -22,6 +23,9 @@ const STEPS = [
 
 /** The landing page's one moment: a manual test case turning into Playwright, line by line. */
 export function StepBridge() {
+  // With ?motion=off render the final state at once (no fade either). Read from the
+  // MotionConfig set by the layout, so server and browser render the same markup.
+  const reduce = useContext(MotionConfigContext).reducedMotion === "always";
   return (
     <figure className="bridge">
       <figcaption className="bridge-caption">
@@ -33,7 +37,7 @@ export function StepBridge() {
           <motion.li
             key={step.action}
             className="bridge-step"
-            initial={{ opacity: 0, x: -8 }}
+            initial={reduce ? false : { opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.15 + i * 0.18, duration: 0.3, ease: "easeOut" }}
           >
