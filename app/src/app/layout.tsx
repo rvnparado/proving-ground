@@ -35,9 +35,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider motion={motion}>
           <ToastProvider>
             <Header skin={skin} theme={theme} userName={user?.displayName ?? null} />
-            <div id="main" className="site-main">
+            <main id="main" className="site-main">
               {children}
-            </div>
+            </main>
           </ToastProvider>
         </MotionProvider>
       </body>

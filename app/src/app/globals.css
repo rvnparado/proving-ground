@@ -1354,3 +1354,15 @@ code {
 .lesson .hint-label {
   margin: 0.6rem 0 0.25rem;
 }
+
+/* Wide screens: give the code column room so lines don't break mid-word. */
+@media (min-width: 1181px) {
+  .hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: 3rem;
+  }
+  .bridge-caption,
+  .bridge-step {
+    grid-template-columns: 0.85fr 1.4fr;
+  }
+}

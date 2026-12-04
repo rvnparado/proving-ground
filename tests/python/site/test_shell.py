@@ -94,3 +94,9 @@ def test_interactive_elements_have_testids(page: Page, public_path: str):
               .map(el => el.outerHTML.slice(0, 80))"""
     )
     assert missing == []
+
+
+def test_motion_off_renders_final_state_immediately(page: Page):
+    # With ?motion=off nothing fades in: the server HTML already has the final state.
+    response = page.request.get("/?motion=off")
+    assert "opacity:0" not in response.text().replace(" ", "")
