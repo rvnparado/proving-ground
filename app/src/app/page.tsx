@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { CourseList } from "@/components/landing/CourseList";
 import { StepBridge } from "@/components/landing/StepBridge";
-import { MODULES, REPO_URL } from "@/lib/modules";
+import { REPO_URL } from "@/lib/modules";
 import { TESTIDS } from "@/lib/testids";
 
 export default function Home() {
@@ -34,30 +35,7 @@ export default function Home() {
             GitHub issues.
           </p>
         </div>
-        <ol className="course-list" aria-label="Course modules">
-          {MODULES.map((m) => (
-            <li key={m.slug} className={m.available ? "course-item" : "course-item is-later"}>
-              <span className="course-num" aria-hidden>
-                {m.n}
-              </span>
-              <div>
-                <h3>
-                  {m.available ? (
-                    <Link href={`/learn/${m.slug}`} data-testid={TESTIDS.landing.moduleLink(m.n)}>
-                      Module {m.n}: {m.title}
-                    </Link>
-                  ) : (
-                    <>
-                      Module {m.n}: {m.title}
-                    </>
-                  )}
-                </h3>
-                <p>{m.summary}</p>
-                {!m.available && <p className="course-later">Coming soon</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <CourseList testId={TESTIDS.landing.moduleLink} />
       </section>
 
       <footer className="site-footer">

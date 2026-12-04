@@ -1,0 +1,115 @@
+// Compiles ../curriculum/module-XX-*/ into src/generated/curriculum.json.
+// Runs before dev, build and typecheck. The JSON is bundled into the app, so
+// /learn never reads files outside app/ at runtime (works with Vercel Root
+// Directory = app). Malformed lessons fail the build loudly.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const SOURCE = join(here, "..", "..", "curriculum");
+const OUT = join(here, "..", "src", "generated", "curriculum.json");
+
+const MARKERS = { "{{ticket}}": "ticket", "{{test-case}}": "testCase", "{{exercises}}": "exercises" };
+const TIERS = ["Nudge", "Tool", "Almost"];
+const problems = [];
+
+function read(dir, file) {
+  const path = join(SOURCE, dir, file);
+  if (!existsSync(path)) {
+    problems.push(`${dir}/${file} is missing`);
+    return "";
+  }
+  return readFileSync(path, "utf8").replace(/\r\n/g, "\n").trim();
+}
+
+/** README → title + ordered segments of markdown and include markers. */
+function parseReadme(dir, text) {
+  const lines = text.split("\n");
+  const titleLine = lines.findIndex((l) => l.startsWith("# "));
+  if (titleLine === -1) problems.push(`${dir}/README.md needs a "# Module N: title" first heading`);
+  const title = titleLine === -1 ? dir : lines[titleLine].slice(2).trim();
+  const body = lines.filter((_, i) => i !== titleLine).join("\n");
+
+  const segments = [];
+  let rest = body;
+  const seen = new Set();
+  const pattern = /\{\{(ticket|test-case|exercises)\}\}/;
+  for (let m = rest.match(pattern); m; m = rest.match(pattern)) {
+    const before = rest.slice(0, m.index).trim();
+    if (before) segments.push({ type: "md", text: before });
+    const type = MARKERS[m[0]];
+    if (seen.has(type)) problems.push(`${dir}/README.md uses ${m[0]} twice`);
+    seen.add(type);
+    segments.push({ type });
+    rest = rest.slice(m.index + m[0].length);
+  }
+  if (rest.trim()) segments.push({ type: "md", text: rest.trim() });
+  for (const [marker, type] of Object.entries(MARKERS)) {
+    if (!seen.has(type)) problems.push(`${dir}/README.md is missing the ${marker} marker`);
+  }
+  return { title, segments };
+}
+
+/** hints.md → exercises. "## Exercise N: title", task text, then ### Nudge / ### Tool / ### Almost. */
+function parseHints(dir, text) {
+  const blocks = text.split(/^## /m).slice(1);
+  if (blocks.length < 1) problems.push(`${dir}/hints.md has no "## Exercise N: title" sections`);
+  return blocks.map((block, i) => {
+    const [heading, ...bodyLines] = block.split("\n");
+    const m = heading.match(/^Exercise (\d+):\s*(.+)$/);
+    const where = `${dir}/hints.md exercise ${i + 1}`;
+    if (!m || Number(m[1]) !== i + 1) problems.push(`${where}: heading must be "## Exercise ${i + 1}: title"`);
+    const parts = bodyLines.join("\n").split(/^### /m);
+    const task = parts[0].trim();
+    if (!task) problems.push(`${where}: add the task text before ### Nudge`);
+    const tiers = {};
+    for (const part of parts.slice(1)) {
+      const [name, ...content] = part.split("\n");
+      tiers[name.trim()] = content.join("\n").trim();
+    }
+    for (const tier of TIERS) {
+      if (!tiers[tier]) problems.push(`${where}: missing "### ${tier}"`);
+    }
+    if (tiers.Almost && !tiers.Almost.includes("____")) problems.push(`${where}: Almost must contain one ____ gap`);
+    return {
+      n: i + 1,
+      title: m ? m[2].trim() : heading.trim(),
+      task,
+      nudge: tiers.Nudge ?? "",
+      tool: tiers.Tool ?? "",
+      almost: tiers.Almost ?? "",
+    };
+  });
+}
+
+const modules = {};
+const dirs = existsSync(SOURCE)
+  ? readdirSync(SOURCE, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^module-\d{2}-/.test(d.name))
+      .map((d) => d.name)
+      .sort()
+  : [];
+
+for (const dir of dirs) {
+  const slug = dir.slice(0, "module-00".length);
+  const readme = parseReadme(dir, read(dir, "README.md"));
+  modules[slug] = {
+    slug,
+    dir,
+    title: readme.title,
+    segments: readme.segments,
+    ticket: read(dir, "ticket.md"),
+    testCase: read(dir, "test-case.md"),
+    exercises: parseHints(dir, read(dir, "hints.md")),
+  };
+}
+
+if (problems.length) {
+  console.error("Curriculum problems:\n- " + problems.join("\n- "));
+  process.exit(1);
+}
+
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(OUT, JSON.stringify({ modules }, null, 2) + "\n");
+console.log(`curriculum: ${Object.keys(modules).length} module(s) → src/generated/curriculum.json`);

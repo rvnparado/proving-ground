@@ -23,6 +23,16 @@ export const TESTIDS = {
     txRow: (id: string) => `txn-row-${id}`,
     txStatus: (id: string) => `txn-status-${id}`,
   },
+  learn: {
+    hint: (n: number, tier: string) => `hint-${n}-${tier}`,
+    showSolution: "show-solution",
+    keepTrying: "solution-keep-trying",
+    solutionLink: "solution-link",
+    prevModule: "prev-module",
+    nextModule: "next-module",
+    moduleLink: (n: number) => `learn-module-link-${String(n).padStart(2, "0")}`,
+    notFoundHome: "not-found-home",
+  },
   playground: {
     loadData: "playground-load-data",
     results: "playground-results",

@@ -8,7 +8,17 @@ from playwright.sync_api import Page
 EXPECTED_HTTP_ERROR = re.compile(r"status of (401|403|422) ")
 
 # Every public page. Later tasks append their routes here.
-PUBLIC_PAGES = ["/", "/learn", "/learn/module-00", "/login", "/signup", "/playground/dynamic"]
+PUBLIC_PAGES = [
+    "/",
+    "/learn",
+    "/learn/module-00",
+    "/learn/module-01",
+    "/learn/module-02",
+    "/learn/module-03",
+    "/login",
+    "/signup",
+    "/playground/dynamic",
+]
 
 
 @pytest.fixture(params=PUBLIC_PAGES)
@@ -17,7 +27,7 @@ def public_path(request) -> str:
 
 
 @pytest.fixture(autouse=True)
-def console_errors(page: Page):
+def console_errors(page: Page, request):
     """Fail any site test whose page logged a console error or threw.
 
     Hydration warnings and uncaught errors make the practice site look broken
@@ -34,4 +44,6 @@ def console_errors(page: Page):
     page.on("console", on_console)
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     yield errors
+    if request.node.get_closest_marker("expects_http_error"):
+        return
     assert errors == [], f"Console errors: {errors}"
