@@ -1104,3 +1104,229 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Learn ---------- */
+.learn-index {
+  display: grid;
+  gap: 2.5rem;
+  padding: 3rem 0;
+}
+.learn-intro {
+  max-width: 44rem;
+}
+.learn-intro h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  margin: 0 0 1rem;
+}
+.learn-intro p {
+  color: var(--text-muted);
+}
+.learn-intro a {
+  color: var(--mint-text);
+}
+
+.lesson {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 0 3rem;
+}
+.lesson-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+.lesson-kicker a {
+  color: var(--mint-text);
+  text-decoration: none;
+}
+.lesson > h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  margin: 0 0 1.5rem;
+}
+.lesson-md,
+.lesson-block,
+.exercise {
+  line-height: 1.65;
+}
+.lesson h2 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 0.75rem;
+}
+.lesson h3 {
+  font-size: 1.2rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.lesson p,
+.lesson li {
+  max-width: 68ch;
+}
+.lesson ul,
+.lesson ol {
+  padding-left: 1.3rem;
+}
+.lesson li + li {
+  margin-top: 0.3rem;
+}
+.lesson a {
+  color: var(--mint-text);
+  text-underline-offset: 3px;
+}
+.lesson blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--amber);
+  background: var(--glass);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.lesson blockquote p {
+  margin: 0;
+}
+.lesson pre {
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: #0d1530;
+  color: #e7ecfa;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.lesson pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.lesson .table-wrap {
+  margin: 1rem 0;
+}
+.lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.lesson th,
+.lesson td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.lesson th {
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--glass);
+}
+.lesson-block {
+  margin-top: 2.5rem;
+}
+.lesson-block > h2 {
+  margin-top: 0;
+}
+.ticket {
+  padding: 1.25rem 1.5rem;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--mint);
+  border-radius: var(--radius-lg);
+}
+.exercise {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.exercise > h3 {
+  margin-top: 0;
+}
+.hints {
+  margin-top: 1rem;
+}
+.hint-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.hint-button {
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.hint-button[aria-expanded="true"] {
+  color: var(--on-mint);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.hint-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.hint-body {
+  margin-top: 0.75rem;
+  padding: 0.25rem 1rem 0.5rem;
+  background: var(--glass);
+  border-radius: var(--radius-md);
+}
+.hint-label {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mint-text);
+}
+.solution-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.solution-row p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.solution-dialog {
+  max-width: 30rem;
+  padding: 1.75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+}
+.solution-dialog::backdrop {
+  background: rgb(5 9 22 / 0.7);
+}
+.solution-dialog h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+.solution-dialog p {
+  color: var(--text-muted);
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.lesson-pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.lesson-pager a {
+  color: var(--mint-text);
+  font-weight: 500;
+  text-decoration: none;
+}
