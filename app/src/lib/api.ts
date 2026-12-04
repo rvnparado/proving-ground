@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { PracticeUserInfo } from "@/data/users";
 import { getNow } from "./clock";
+import { SLOW_USER_DELAY_MS, sleep } from "./delay";
 import { MSG } from "./messages";
 import { COOKIE, readNiche } from "./prefs";
 import { readSession, SESSION_COOKIE } from "./session";
@@ -30,11 +31,12 @@ export interface DataContext {
 
 /**
  * For data routes: resolves the logged-in user, skin and practice clock,
- * or returns the 401 response to send.
+ * or returns the 401 response to send. slow.user waits 2500 ms here.
  */
 export async function dataContext(request: NextRequest): Promise<DataContext | NextResponse> {
   const user = readSession(request.cookies.get(SESSION_COOKIE)?.value);
   if (!user) return NextResponse.json({ error: MSG.notLoggedIn }, { status: 401 });
+  if (user.username === "slow.user") await sleep(SLOW_USER_DELAY_MS);
   return {
     user,
     skin: getSkin(readNiche(request.cookies.get(COOKIE.niche)?.value)),
