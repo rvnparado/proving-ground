@@ -1330,3 +1330,27 @@ code {
   font-weight: 500;
   text-decoration: none;
 }
+
+/* Lesson prose: restore spacing and bullets removed by Tailwind's reset. */
+.lesson :where(p, ul, ol, blockquote, pre, .table-wrap) {
+  margin-block: 0 0.9rem;
+}
+.lesson :where(ul) {
+  list-style: disc;
+}
+.lesson :where(ol) {
+  list-style: decimal;
+}
+.lesson :where(li > ul, li > ol) {
+  margin-block: 0.3rem 0;
+}
+.lesson :where(li:has(> input[type="checkbox"])) {
+  list-style: none;
+  margin-left: -1.3rem;
+}
+.lesson :where(h2, h3) + :where(p, ul, ol) {
+  margin-top: 0;
+}
+.lesson .hint-label {
+  margin: 0.6rem 0 0.25rem;
+}
