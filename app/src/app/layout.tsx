@@ -1,15 +1,44 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
 import "./globals.css";
+import { Header } from "@/components/shell/Header";
+import { MotionProvider } from "@/components/shell/MotionProvider";
+import { ToastProvider } from "@/components/shell/Toast";
+import { getSkin } from "@/niches";
+import { COOKIE, readMotion, readNiche, readTheme } from "@/lib/prefs";
+import { TESTIDS } from "@/lib/testids";
 
 export const metadata: Metadata = {
   title: "Proving Ground",
-  description: "A Playwright practice site and curriculum for manual QA testers.",
+  description: "A Playwright practice site and course for manual QA testers.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const store = await cookies();
+  const theme = readTheme(store.get(COOKIE.theme)?.value);
+  const motion = readMotion(store.get(COOKIE.motion)?.value);
+  const skin = getSkin(readNiche(store.get(COOKIE.niche)?.value));
+
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" data-theme={theme} data-motion={motion} data-niche={skin.id}>
+      <body>
+        <a href="#main" className="skip-link" data-testid={TESTIDS.shell.skipLink}>
+          Skip to content
+        </a>
+        <MotionProvider motion={motion}>
+          <ToastProvider>
+            <Header skin={skin} theme={theme} />
+            <div id="main" className="site-main">
+              {children}
+            </div>
+          </ToastProvider>
+        </MotionProvider>
+      </body>
     </html>
   );
 }
