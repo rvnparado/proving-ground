@@ -9,6 +9,7 @@ export const COOKIE = {
   motion: "pg_motion",
   niche: "pg_niche",
   now: "pg_now",
+  panel: "pg_panel",
 } as const;
 
 export type Theme = "dark" | "light";

@@ -1366,3 +1366,96 @@ code {
     grid-template-columns: 0.85fr 1.4fr;
   }
 }
+
+/* Practice panel: the live practice page beside a lesson (v1.1). */
+.lesson-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.lesson-topline .lesson-kicker {
+  margin: 0;
+}
+.practice-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--mint-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.practice-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+.practice-panel {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: calc(4.1rem + 1.25rem);
+  height: calc(100vh - 4.1rem - 2.5rem);
+  margin-top: 1.25rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.practice-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.practice-bar h2 {
+  margin: 0 auto 0 0;
+  font: 600 0.9rem/1 var(--font-sans);
+  color: var(--text);
+}
+.practice-bar select {
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.practice-bar option {
+  background: var(--surface);
+  color: var(--text);
+}
+.practice-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--ink);
+}
+@media (min-width: 1181px) {
+  .site-main:has(> .lesson-layout[data-panel="open"]) {
+    max-width: none;
+  }
+  .lesson-layout[data-panel="open"] {
+    display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .lesson-layout[data-panel="open"] > .lesson {
+    width: 100%;
+    margin: 0;
+    justify-self: end;
+  }
+  .practice-link {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  .practice-panel,
+  .practice-show {
+    display: none;
+  }
+}

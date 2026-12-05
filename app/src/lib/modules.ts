@@ -30,3 +30,14 @@ export const MODULES: ModuleMeta[] = LIST.map(([title, summary], n) => ({
 }));
 
 export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? "https://github.com/rvnparado/proving-ground";
+
+/**
+ * Practice pages shown in a lesson's side panel, first one opens by default.
+ * Module 2 and 3 use the practice clock their tickets assume.
+ */
+export const PRACTICE_PAGES: Record<number, string[]> = {
+  0: ["/", "/learn"],
+  1: ["/login", "/signup"],
+  2: ["/dashboard?now=2026-01-15"],
+  3: ["/playground/dynamic", "/dashboard?now=2026-01-15"],
+};

@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-motion="on" data-niche="fintech"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="https://proving-ground-khaki.vercel.app/_next/static/immutable/chunks/2tjqf787h2pvq.css" data-precedence="next"/><title>Mockup: lesson practice panel · Proving Ground</title><meta name="description" content="A Playwright practice site and course for manual QA testers."/><link rel="icon" href="https://proving-ground-khaki.vercel.app/favicon.ico?favicon.38folom4sz_yx.ico" sizes="48x48" type="image/x-icon"/><meta name="next-size-adjust" content=""/>
+<style>
+  :root { --hdr: 4.1rem; }
+  .mock-strip { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 80;
+    display: flex; gap: .4rem; align-items: center; padding: .4rem .5rem .4rem .9rem; font-size: .8rem;
+    background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--amber); border-radius: 999px; }
+  .mock-strip button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line);
+    border-radius: 999px; padding: .25rem .7rem; cursor: pointer; }
+  .mock-strip button[aria-pressed="true"] { background: var(--mint); color: var(--on-mint); border-color: var(--mint); }
+
+  .lesson-topline { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .lesson-topline .lesson-kicker { margin: 0; }
+  .lesson-topline + h1 { margin-top: .5rem; }
+  .practice-show, .practice-link { display: none; }
+
+  .practice-panel { display: none; }
+
+  /* Wide + open: lesson left, live practice page right */
+  body[data-mock="wide"] .site-main { max-width: none; display: grid;
+    grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); gap: 2.5rem; padding-right: 1.25rem; }
+  body[data-mock="wide"] .lesson { margin: 0; justify-self: end; width: 100%; }
+  body[data-mock="wide"] .practice-panel { display: flex; flex-direction: column; position: sticky;
+    top: calc(var(--hdr) + 1.25rem); height: calc(100vh - var(--hdr) - 2.5rem); margin-top: 1.25rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+
+  /* Wide + hidden: normal lesson, one button to bring the page back */
+  body[data-mock="hidden"] .practice-show { display: inline-flex; }
+
+  /* Narrow: no panel, a link that opens the page in a new tab */
+  body[data-mock="narrow"] .practice-link { display: inline-flex; }
+  body[data-mock="narrow"] .lesson { max-width: 40rem; }
+
+  .practice-bar { display: flex; align-items: center; gap: .5rem; padding: .55rem .6rem .55rem 1rem;
+    border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .practice-bar h2 { margin: 0 auto 0 0; font: 600 .9rem/1 var(--font-sans); color: var(--text); }
+  .practice-bar label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .practice-bar select { font-family: var(--font-mono); font-size: .85rem; }
+  .practice-frame { flex: 1; width: 100%; border: 0; background: var(--ink); }
+  .practice-link { gap: .4rem; color: var(--mint-text); text-decoration: none; font-size: .9rem; align-items: center; }
+</style>
+</head><body data-mock="wide"><div hidden=""><!--$--><!--/$--></div><a href="#main" class="skip-link" data-testid="skip-to-content">Skip to content</a><header class="site-header"><p class="practice-badge" data-testid="practice-badge">Practice environment — not a real bank</p><div class="header-bar"><a class="wordmark" data-testid="nav-home" href="https://proving-ground-khaki.vercel.app/"><span class="wordmark-mark" aria-hidden="true"></span>Proving Ground</a><nav aria-label="Main" class="main-nav"><a data-testid="nav-learn" href="https://proving-ground-khaki.vercel.app/learn">Learn</a><a data-testid="nav-app" href="https://proving-ground-khaki.vercel.app/login">Kaha Bank</a><a data-testid="nav-playground" href="https://proving-ground-khaki.vercel.app/playground/dynamic">Playground</a></nav><div class="header-controls"><label class="niche-switcher"><span class="sr-only">Niche</span><select data-testid="niche-switcher"><option value="fintech" selected="">Fintech</option><option value="ecommerce" disabled="">E-commerce (coming soon)</option><option value="saas" disabled="">SaaS (coming soon)</option></select></label><button type="button" data-testid="reset-practice-data" class="ghost-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg><span>Reset practice data</span></button><button type="button" aria-label="Switch to light theme" data-testid="theme-toggle" class="icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div></div></header><main id="main" class="site-main"><article class="lesson" aria-labelledby="lesson-title"><div class="lesson-topline"><p class="lesson-kicker"><a data-testid="nav-learn-breadcrumb" href="https://proving-ground-khaki.vercel.app/learn">Learn</a></p>
+  <button type="button" class="ghost-button practice-show" data-testid="learn-practice-toggle"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m10 15-3-3 3-3"/></svg> Show practice page</button>
+  <a class="practice-link" href="https://proving-ground-khaki.vercel.app/login" target="_blank" rel="noopener" data-testid="learn-practice-link">Open practice page <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+</div><h1 id="lesson-title">Module 1: Locators and actions</h1><div class="lesson-md"><p>In a manual test case you write &quot;Enter the username&quot; or &quot;Click Log in&quot; and any tester knows which field and
+which button you mean. A test needs the same thing spelled out: a <strong>locator</strong>, which is a description of how
+to find one element on the page. Then it performs an <strong>action</strong> on it: type, click, tick, choose.</p>
+<p>This module uses Kaha Bank&#x27;s <strong>Log in</strong> and <strong>Create an account</strong> pages. The practice users and their shared
+password are listed on the login page itself.</p></div><section class="lesson-block ticket" aria-labelledby="ticket-title"><h2 id="ticket-title">Ticket</h2><p><strong>PG-101 · Log in and create an account</strong></p>
+<p><strong>User story:</strong> As a Kaha Bank customer, I want to log in with my username and password, and to create a new
+account from a form, so that I can reach my dashboard.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li><strong>AC1:</strong> Logging in as <code>alex.santos</code> with password <code>practice123</code> opens the dashboard and shows &quot;Alex Santos&quot;
+in the header.</li>
+<li><strong>AC2:</strong> Logging in as <code>locked.user</code> keeps you on the login page and shows
+&quot;This account is locked. Please contact support.&quot;</li>
+<li><strong>AC3:</strong> Filling in every field of <strong>Create an account</strong> correctly and submitting it shows
+&quot;Account created (practice only). Your reference is PG-0001.&quot;</li>
+<li><strong>AC4:</strong> The login works the same with the fintech skin chosen explicitly (<code>/login?niche=fintech</code>): switching
+skins never changes field labels, button names or test IDs.</li>
+</ul></section><section class="lesson-block" aria-labelledby="test-case-title"><h2 id="test-case-title">Manual test case</h2><p><strong>TC-101 · Login and signup</strong> · Precondition: not logged in. Password for every practice user: <code>practice123</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Action</th><th>Test data</th><th>Expected result</th></tr></thead><tbody><tr><td>1</td><td>Open the login page</td><td><code>/login</code></td><td>Username and Password fields and a <strong>Log in</strong> button are shown</td></tr><tr><td>2</td><td>Enter username and password, click <strong>Log in</strong></td><td>alex.santos / practice123</td><td>The dashboard opens; the header shows &quot;Alex Santos&quot; (AC1)</td></tr><tr><td>3</td><td>Log out, then log in again</td><td>locked.user / practice123</td><td>Still on <code>/login</code>; message &quot;This account is locked. Please contact support.&quot; (AC2)</td></tr><tr><td>4</td><td>Open <strong>Create an account</strong></td><td><code>/signup</code></td><td>The form is shown</td></tr><tr><td>5</td><td>Fill in every field and tick the terms box</td><td>Maria Cruz, <a href="mailto:maria@example.com" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-maria-example-com">maria@example.com</a>, practice123, Personal, Philippines, 1995-03-14</td><td>Fields show the data</td></tr><tr><td>6</td><td>Click <strong>Create account</strong></td><td>–</td><td>&quot;Account created (practice only). Your reference is PG-0001.&quot; (AC3)</td></tr><tr><td>7</td><td>Repeat step 2 on <code>/login?niche=fintech</code></td><td>alex.santos / practice123</td><td>Same result as step 2 (AC4)</td></tr></tbody></table></div></section><div class="lesson-md"><h2>Concept: find it the way a user would</h2>
+<p>Playwright can find elements in several ways. Prefer them in this order:</p>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Locator</th><th>Finds</th><th>Example</th></tr></thead><tbody><tr><td>1</td><td><code>get_by_role(role, name=...)</code></td><td>An element by what it <strong>is</strong> (button, link, checkbox, textbox…) and its <strong>accessible name</strong> (the name a screen reader reads out)</td><td><code>page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;)</code></td></tr><tr><td>2</td><td><code>get_by_label(text)</code></td><td>A form field by the text of its label</td><td><code>page.get_by_label(&quot;Username&quot;)</code></td></tr><tr><td>3</td><td><code>get_by_text(text)</code></td><td>Any element by its visible text</td><td><code>page.get_by_text(&quot;This account is locked.&quot;)</code></td></tr><tr><td>4</td><td><code>get_by_test_id(id)</code></td><td>An element by its <code>data-testid</code> attribute, a name developers add just for tests</td><td><code>page.get_by_test_id(&quot;login-error&quot;)</code></td></tr><tr><td>5</td><td><code>locator(css)</code></td><td>Anything, by a CSS selector (the same patterns used to style web pages)</td><td><code>page.locator(&quot;#login-username&quot;)</code></td></tr></tbody></table></div>
+<p>Why this order? Roles, labels and text are what a user sees, so they only change when the page really
+changes for users. CSS selectors describe how the page is built (ids, classes, nesting), which developers
+change all the time without anyone noticing, and then your test breaks for no reason.</p>
+<p><strong>Accessible name:</strong> for a button it is usually its text; for a text field it is its label. In Chrome you can
+see it: right-click an element → <strong>Inspect</strong> → <strong>Accessibility</strong> tab → <em>Name</em>.</p>
+<h3>Actions</h3>
+<div class="table-wrap"><table><thead><tr><th>Manual step</th><th>Action</th></tr></thead><tbody><tr><td>Type into a field</td><td><code>.fill(&quot;alex.santos&quot;)</code> (replaces what is there)</td></tr><tr><td>Click</td><td><code>.click()</code></td></tr><tr><td>Tick a checkbox / choose a radio button</td><td><code>.check()</code></td></tr><tr><td>Choose from a dropdown</td><td><code>.select_option(&quot;Philippines&quot;)</code> (by visible text or value)</td></tr><tr><td>Press a key</td><td><code>.press(&quot;Enter&quot;)</code></td></tr></tbody></table></div>
+<p>Every action <strong>waits automatically</strong> until the element is visible, enabled and not moving, then acts. You never
+need to add your own waiting before an action.</p>
+<h3>Strict mode: one locator, one element</h3>
+<p>If a locator matches more than one element, the action fails with a <strong>strict mode violation</strong> and lists what
+it found. That is Playwright protecting you from clicking the wrong thing. Make the locator more specific:
+add <code>name=</code>, use <code>exact=True</code>, or search inside a smaller area first, for example
+<code>page.get_by_role(&quot;navigation&quot;, name=&quot;Main&quot;).get_by_role(&quot;link&quot;, name=&quot;Learn&quot;)</code>.</p>
+<blockquote>
+<p><strong>Watch out:</strong> this site, like every Next.js site, has a hidden <code>role=&quot;alert&quot;</code> element that announces page
+changes to screen readers. So <code>page.get_by_role(&quot;alert&quot;)</code> matches <strong>two</strong> elements on every page. For the
+login error use <code>page.get_by_test_id(&quot;login-error&quot;)</code>, or the visible text with <code>get_by_text(...)</code>, or filter:
+<code>page.get_by_role(&quot;alert&quot;).filter(has_text=&quot;locked&quot;)</code>.</p>
+</blockquote>
+<h2>From manual step to code</h2>
+<div class="table-wrap"><table><thead><tr><th>Manual step</th><th>Test data</th><th>Code</th></tr></thead><tbody><tr><td>Open the login page</td><td>–</td><td><code>page.goto(&quot;/login&quot;)</code></td></tr><tr><td>Enter the username</td><td>alex.santos</td><td><code>page.get_by_label(&quot;Username&quot;).fill(&quot;alex.santos&quot;)</code></td></tr><tr><td>Enter the password</td><td>practice123</td><td><code>page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)</code></td></tr><tr><td>Click <strong>Log in</strong></td><td>–</td><td><code>page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;).click()</code></td></tr><tr><td>The dashboard opens</td><td>–</td><td><code>expect(page).to_have_url(re.compile(&quot;/dashboard$&quot;))</code></td></tr><tr><td>Alex&#x27;s name is in the header</td><td>–</td><td><code>expect(page.get_by_test_id(&quot;header-user&quot;)).to_have_text(&quot;Alex Santos&quot;)</code></td></tr></tbody></table></div>
+<p>Not sure what locator to use? Run <code>playwright codegen http://localhost:3000/login</code>, click the <strong>Pick locator</strong>
+button (the target icon) in the Inspector and hover over the page. It shows the best locator for whatever you
+point at.</p></div><section class="lesson-block your-turn" aria-labelledby="your-turn-title"><h2 id="your-turn-title">Your turn</h2><section class="exercise" aria-labelledby="exercise-1-title"><h3 id="exercise-1-title">Exercise <!-- -->1<!-- -->: <!-- -->Log in as the standard user</h3><p>Write <code>test_login_success</code>: log in as <code>alex.santos</code> and check the dashboard opens with &quot;Alex Santos&quot; in the
+header (AC1).</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 1"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-nudge" title="What to think about" data-testid="hint-1-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-tool" disabled="" title="Open Nudge first" data-testid="hint-1-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-almost" disabled="" title="Open Tool first" data-testid="hint-1-almost">Almost</button></div><div id="hint-1-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-1-nudge-body"><p class="hint-label">Nudge</p><p>Four manual steps: open, type username, type password, click. One expected result, checked two ways (the
+address and the name). Which locator would a user&#x27;s description match for each field?</p></div><div id="hint-1-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-1-tool-body"><p class="hint-label">Tool</p><ul>
+<li><code>page.get_by_label(&quot;Username&quot;)</code> and <code>page.get_by_label(&quot;Password&quot;)</code> find the fields by their labels.</li>
+<li><code>.fill(text)</code> types into a field; <code>.click()</code> clicks.</li>
+<li>The button: <code>page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;)</code>.</li>
+<li>The name in the header has the test ID <code>header-user</code>.</li>
+</ul></div><div id="hint-1-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-1-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_login_success(page: Page):
+    page.goto(&quot;/login&quot;)
+    page.get_by_label(&quot;Username&quot;).fill(&quot;alex.santos&quot;)
+    page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;).click()
+    expect(page).to_have_url(re.compile(&quot;/dashboard$&quot;))
+    expect(page.____(&quot;header-user&quot;)).to_have_text(&quot;Alex Santos&quot;)
+</code></pre></div></div></section><section class="exercise" aria-labelledby="exercise-2-title"><h3 id="exercise-2-title">Exercise <!-- -->2<!-- -->: <!-- -->The locked user is rejected</h3><p>Write <code>test_locked_user_is_rejected</code>: log in as <code>locked.user</code> and check the error message and that you are
+still on the login page (AC2).</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 2"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-nudge" title="What to think about" data-testid="hint-2-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-tool" disabled="" title="Open Nudge first" data-testid="hint-2-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-almost" disabled="" title="Open Tool first" data-testid="hint-2-almost">Almost</button></div><div id="hint-2-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-2-nudge-body"><p class="hint-label">Nudge</p><p>Try <code>page.get_by_role(&quot;alert&quot;)</code> first and read the failure carefully: it tells you exactly how many elements
+it found and what they are. What else identifies the message uniquely?</p></div><div id="hint-2-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-2-tool-body"><p class="hint-label">Tool</p><ul>
+<li>The error has the test ID <code>login-error</code>: <code>page.get_by_test_id(&quot;login-error&quot;)</code>.</li>
+<li>Or filter the alerts by text: <code>page.get_by_role(&quot;alert&quot;).filter(has_text=&quot;locked&quot;)</code>.</li>
+<li><code>expect(locator).to_have_text(&quot;...&quot;)</code> checks the full text; <code>to_contain_text</code> checks part of it.</li>
+</ul></div><div id="hint-2-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-2-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_locked_user_is_rejected(page: Page):
+    page.goto(&quot;/login&quot;)
+    page.get_by_label(&quot;Username&quot;).fill(&quot;locked.user&quot;)
+    page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;).click()
+    expect(page.get_by_test_id(&quot;login-error&quot;)).to_have_text(&quot;____&quot;)
+    expect(page).to_have_url(re.compile(&quot;/login$&quot;))
+</code></pre></div></div></section><section class="exercise" aria-labelledby="exercise-3-title"><h3 id="exercise-3-title">Exercise <!-- -->3<!-- -->: <!-- -->Create an account</h3><p>Write <code>test_signup_success</code>: fill in every field on <code>/signup</code> and submit (AC3). This exercise uses a text field,
+an email field, a password field, a radio button, a dropdown, a date and a checkbox.</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 3"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-nudge" title="What to think about" data-testid="hint-3-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-tool" disabled="" title="Open Nudge first" data-testid="hint-3-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-almost" disabled="" title="Open Tool first" data-testid="hint-3-almost">Almost</button></div><div id="hint-3-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-3-nudge-body"><p class="hint-label">Nudge</p><p>Go field by field, top to bottom, the way you would in a manual run. Different kinds of field need different
+actions: which ones do you type into, and which ones do you choose or tick?</p></div><div id="hint-3-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-3-tool-body"><p class="hint-label">Tool</p><ul>
+<li>Text, email, password, date: <code>.fill(...)</code>. A date field takes the format <code>&quot;YYYY-MM-DD&quot;</code>.</li>
+<li>Radio button: <code>page.get_by_role(&quot;radio&quot;, name=&quot;Personal&quot;).check()</code>.</li>
+<li>Dropdown: <code>page.get_by_role(&quot;combobox&quot;, name=&quot;Country&quot;).select_option(&quot;Philippines&quot;)</code>.</li>
+<li>Checkbox: <code>page.get_by_role(&quot;checkbox&quot;, name=&quot;I agree to the practice terms&quot;).check()</code>.</li>
+<li>The success message is a <code>status</code> region: <code>page.get_by_role(&quot;status&quot;).filter(has_text=&quot;Account created&quot;)</code>.</li>
+</ul></div><div id="hint-3-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-3-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_signup_success(page: Page):
+    page.goto(&quot;/signup&quot;)
+    page.get_by_label(&quot;Full name&quot;).fill(&quot;Maria Cruz&quot;)
+    page.get_by_label(&quot;Email&quot;).fill(&quot;maria@example.com&quot;)
+    page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)
+    page.get_by_role(&quot;radio&quot;, name=&quot;Personal&quot;).check()
+    page.get_by_role(&quot;combobox&quot;, name=&quot;Country&quot;).____(&quot;Philippines&quot;)
+    page.get_by_label(&quot;Date of birth&quot;).fill(&quot;1995-03-14&quot;)
+    page.get_by_role(&quot;checkbox&quot;, name=&quot;I agree to the practice terms&quot;).check()
+    page.get_by_role(&quot;button&quot;, name=&quot;Create account&quot;).click()
+    expect(page.get_by_role(&quot;status&quot;).filter(has_text=&quot;Account created&quot;)).to_have_text(
+        &quot;Account created (practice only). Your reference is PG-0001.&quot;
+    )
+</code></pre></div></div></section><section class="exercise" aria-labelledby="exercise-4-title"><h3 id="exercise-4-title">Exercise <!-- -->4<!-- -->: <!-- -->Locators that survive a reskin</h3><p>Write <code>test_login_on_fintech_skin</code>: the same login as exercise 1, but starting at <code>/login?niche=fintech</code> (AC4).
+Then, just to see the difference, write the same steps with CSS selectors (<code>#login-username</code>, <code>#login-password</code>,
+<code>button[type=submit]</code>) in a scratch test, and compare how readable the two are.</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 4"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-4-nudge" title="What to think about" data-testid="hint-4-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-4-tool" disabled="" title="Open Nudge first" data-testid="hint-4-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-4-almost" disabled="" title="Open Tool first" data-testid="hint-4-almost">Almost</button></div><div id="hint-4-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-4-nudge-body"><p class="hint-label">Nudge</p><p>A skin changes the brand, colours, copy and data, but never the roles, labels or test IDs. Which of your two
+versions depends only on those things? Which one would break if a developer renamed an <code>id</code>?</p></div><div id="hint-4-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-4-tool-body"><p class="hint-label">Tool</p><ul>
+<li><code>page.goto(&quot;/login?niche=fintech&quot;)</code>. The <code>?niche=</code> part is a query parameter: extra information in the address.</li>
+<li>Reuse exactly the locators from exercise 1: role and label locators do not care which skin is active.</li>
+</ul></div><div id="hint-4-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-4-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_login_on_fintech_skin(page: Page):
+    page.goto(&quot;/login?niche=____&quot;)
+    page.get_by_label(&quot;Username&quot;).fill(&quot;alex.santos&quot;)
+    page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;).click()
+    expect(page.get_by_test_id(&quot;header-user&quot;)).to_have_text(&quot;Alex Santos&quot;)
+</code></pre></div></div></section><div class="solution-row"><p>Reference solution: <code>tests/python/solutions/test_<!-- -->module01<!-- -->.py</code></p><button type="button" class="ghost-button show-solution" data-testid="show-solution">Show solution</button><dialog class="solution-dialog" aria-labelledby="solution-title"><h2 id="solution-title">Before you look</h2><p>This shows the full answer. You learn far more by opening the hints one at a time and getting it working yourself, even slowly.</p><div class="dialog-actions"><button type="button" class="button-solid" data-testid="solution-keep-trying">Keep trying</button><a href="https://github.com/rvnparado/proving-ground/blob/main/tests/python/solutions/test_module01.py" target="_blank" rel="noopener noreferrer" class="button-secondary" data-testid="solution-link">Open the reference solution</a></div></dialog></div></section><div class="lesson-md"><h3>Run them</h3>
+<pre><code class="language-powershell">pytest tests/python/attempts/test_module01.py --headed
+</code></pre>
+<h2>AI round</h2>
+<p>Give an AI assistant this prompt:</p>
+<blockquote>
+<p>Using Playwright&#x27;s sync Python API with pytest and a base URL already configured, write tests for:
+(1) logging in at /login with username alex.santos and password practice123 lands on /dashboard;
+(2) logging in as locked.user shows &quot;This account is locked. Please contact support.&quot;;
+(3) the /signup form (Full name, Email, Password, Account type radio, Country select, Date of birth,
+&quot;I agree to the practice terms&quot; checkbox, &quot;Create account&quot; button) shows
+&quot;Account created (practice only). Your reference is PG-0001.&quot; when filled in correctly.</p>
+</blockquote>
+<p>Review it:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Locators: role and label first? Any <code>#id</code>, <code>.class</code> or XPath (<code>//div[2]/...</code>) that would break after a redesign?</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does test 2 use <code>page.get_by_role(&quot;alert&quot;)</code> on its own? Run it: you will see the strict mode violation
+described above. How would you fix it?</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Is every test checking an outcome with <code>expect</code>, not just clicking?</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Any <code>time.sleep</code>? Remove it and confirm the test still passes.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Hard-coded data repeated in many places (the password in every test)? Would a constant at the top be clearer?</li>
+</ul>
+<h2>Done when</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->All four exercises pass three times in a row: <code>pytest tests/python/attempts/test_module01.py</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->None of your locators use CSS or XPath.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Your pull request is open and the <code>e2e</code> check is green.</li>
+</ul></div><nav class="lesson-pager" aria-label="Modules"><a data-testid="prev-module" href="https://proving-ground-khaki.vercel.app/learn/module-00">Previous: Module <!-- -->0</a><a data-testid="next-module" href="https://proving-ground-khaki.vercel.app/learn/module-02">Next: Module <!-- -->2</a></nav></article>
+<aside class="practice-panel" aria-labelledby="practice-title" data-testid="learn-practice-panel">
+  <div class="practice-bar">
+    <h2 id="practice-title">Practice page</h2>
+    <label for="practice-select">Practice page</label>
+    <select id="practice-select" data-testid="learn-practice-select">
+      <option value="/login">/login</option>
+      <option value="/signup">/signup</option>
+    </select>
+    <button type="button" class="icon-button" data-testid="learn-practice-open"
+      aria-label="Open practice page in a new tab" title="Open in a new tab"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></button>
+    <button type="button" class="icon-button" data-testid="learn-practice-toggle"
+      aria-label="Hide practice page" title="Hide practice page"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/><path d="m8 9 3 3-3 3"/></svg></button>
+  </div>
+  <iframe class="practice-frame" src="https://proving-ground-khaki.vercel.app/login" title="Practice page: /login"
+    data-testid="learn-practice-frame"></iframe>
+</aside>
+<!--$--><!--/$--></main><div role="status" aria-live="polite" class="toast-region" data-testid="toast"></div>
+<div class="mock-strip" role="group" aria-label="Mockup states">
+  Mockup, not the real app
+  <button type="button" data-state="wide" aria-pressed="true">Wide, open</button>
+  <button type="button" data-state="hidden" aria-pressed="false">Wide, hidden</button>
+  <button type="button" data-state="narrow" aria-pressed="false">Narrow</button>
+</div>
+<script>
+  const setState = (s) => {
+    document.body.dataset.mock = s;
+    document.querySelectorAll('.mock-strip button').forEach(b => b.setAttribute('aria-pressed', b.dataset.state === s));
+  };
+  document.querySelectorAll('.mock-strip button').forEach(b => b.onclick = () => setState(b.dataset.state));
+  const frame = document.querySelector('.practice-frame');
+  const select = document.getElementById('practice-select');
+  select.onchange = () => { frame.src = 'https://proving-ground-khaki.vercel.app' + select.value; frame.title = 'Practice page: ' + select.value; };
+  document.querySelector('[data-testid=learn-practice-open]').onclick = () => window.open(frame.src, '_blank');
+  document.querySelector('.practice-panel [data-testid=learn-practice-toggle]').onclick = () => setState('hidden');
+  document.querySelector('.practice-show').onclick = () => setState('wide');
+  const q = new URLSearchParams(location.search).get('state');
+  setState(q || (innerWidth > 1180 ? 'wide' : 'narrow'));
+</script>
+</body></html>
