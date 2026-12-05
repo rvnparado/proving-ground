@@ -1,6 +1,6 @@
 # Lesson practice panel (v1.1) — short design
 
-**Status:** DRAFT 2026-12-05 · addendum to `2026-12-05-playwright-practice-site-design.md` (v1 is shipped;
+**Status:** APPROVED 2026-12-05 (after the mockup in `docs/mockups/practice-panel.html`) · addendum to `2026-12-05-playwright-practice-site-design.md` (v1 is shipped;
 this is the first v1.1 change).
 
 ## Intent
@@ -72,3 +72,10 @@ Rod picked A.
 - Exact panel styling within the existing theme. Follow the frontend-design guidance and spec §6.4.
 - Whether the frame keeps its own address after the learner clicks around (it may; "Open in new tab" reads
   the frame's current address).
+
+## Notes found while building
+- "Hide" (in the panel) and "Show" (beside the breadcrumb) share `learn-practice-toggle`, so only one of
+  them is ever in the page. Two would break `get_by_test_id` with a strict-mode error.
+- Module 2's panel opens `/dashboard?now=2026-01-15`, which stores the practice clock for the whole site.
+  That's the clock Module 2's ticket assumes; **Reset practice data** clears it.
+- Reset does not reopen a hidden panel: `pg_panel` is a display preference, like the theme.

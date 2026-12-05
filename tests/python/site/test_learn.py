@@ -82,3 +82,51 @@ def test_unknown_module_is_404(page: Page):
 def test_coming_soon_module_is_404(page: Page):
     response = page.goto("/learn/module-04")
     assert response is not None and response.status == 404
+
+
+# --- Practice panel (v1.1). pytest-playwright's default viewport is 1280x720, so the panel is open.
+
+PANEL_FRAME = '[data-testid="learn-practice-frame"]'
+
+
+def test_practice_panel_shows_module_page(page: Page):
+    page.goto("/learn/module-01")
+    expect(page.get_by_role("complementary", name="Practice page")).to_be_visible()
+    expect(page.frame_locator(PANEL_FRAME).get_by_role("button", name="Log in")).to_be_visible()
+
+
+def test_practice_picker_switches_page(page: Page):
+    page.goto("/learn/module-01")
+    page.get_by_role("combobox", name="Practice page").select_option("/signup")
+    expect(page.frame_locator(PANEL_FRAME).get_by_role("button", name="Create account")).to_be_visible()
+    expect(page.get_by_test_id("learn-practice-frame")).to_have_attribute("title", "Practice page: /signup")
+
+
+def test_practice_panel_hide_persists(page: Page):
+    page.goto("/learn/module-01")
+    page.get_by_role("button", name="Hide practice page").click()
+    page.reload()
+    expect(page.get_by_test_id("learn-practice-panel")).to_have_count(0)
+    expect(page.get_by_role("button", name="Show practice page")).to_be_visible()
+    expect(page.get_by_test_id("learn-practice-toggle")).to_have_count(1)
+
+    page.get_by_role("button", name="Show practice page").click()
+    expect(page.get_by_test_id("learn-practice-panel")).to_be_visible()
+    expect(page.get_by_test_id("learn-practice-toggle")).to_have_count(1)
+
+
+def test_practice_link_on_narrow_screen(page: Page):
+    page.set_viewport_size({"width": 1024, "height": 768})
+    page.goto("/learn/module-01")
+    link = page.get_by_role("link", name="Open practice page")
+    expect(link).to_be_visible()
+    expect(link).to_have_attribute("href", "/login")
+    expect(link).to_have_attribute("target", "_blank")
+    expect(page.get_by_test_id("learn-practice-panel")).to_be_hidden()
+
+
+def test_lesson_inside_frame_has_no_panel(page: Page, base_url: str):
+    page.set_content(f'<iframe src="{base_url}/learn/module-01" style="width:1400px;height:800px"></iframe>')
+    framed = page.frame_locator("iframe")
+    expect(framed.get_by_role("heading", level=1)).to_contain_text("Module 1")
+    expect(framed.get_by_test_id("learn-practice-panel")).to_have_count(0)

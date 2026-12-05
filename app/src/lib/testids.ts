@@ -32,6 +32,12 @@ export const TESTIDS = {
     nextModule: "next-module",
     moduleLink: (n: number) => `learn-module-link-${String(n).padStart(2, "0")}`,
     notFoundHome: "not-found-home",
+    practicePanel: "learn-practice-panel",
+    practiceFrame: "learn-practice-frame",
+    practiceSelect: "learn-practice-select",
+    practiceOpen: "learn-practice-open",
+    practiceToggle: "learn-practice-toggle",
+    practiceLink: "learn-practice-link",
   },
   playground: {
     loadData: "playground-load-data",
