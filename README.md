@@ -10,6 +10,9 @@ deterministic so a correct test passes every time.
 > **Practice environment — not a real bank.** Kaha Bank is fictional. No real bank, money or personal data is
 > involved, and nothing you type is stored.
 
+**Live site:** <https://proving-ground-khaki.vercel.app> — open it in a browser, or point your tests at it
+(see the end of the quick start).
+
 ## What's inside
 
 | | |
@@ -48,7 +51,7 @@ pytest tests/python/solutions
 
 macOS: use `python3` instead of `py` and `source .venv/bin/activate`.
 
-To test the hosted site instead of your own copy: `pytest tests/python/solutions --base-url https://<hosted-url>`.
+To test the hosted site instead of your own copy: `pytest tests/python/solutions --base-url https://proving-ground-khaki.vercel.app`.
 
 ## The course
 
