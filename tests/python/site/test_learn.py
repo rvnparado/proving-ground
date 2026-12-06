@@ -132,3 +132,45 @@ def test_lesson_inside_frame_has_no_panel(page: Page, base_url: str):
     framed = page.frame_locator("iframe")
     expect(framed.get_by_role("heading", level=1)).to_contain_text("Module 1")
     expect(framed.get_by_test_id("learn-practice-panel")).to_have_count(0)
+
+
+# --- Lesson upgrades (v1.1)
+
+
+def test_copy_button_copies_code(page: Page):
+    page.context.grant_permissions(["clipboard-read", "clipboard-write"])
+    page.goto("/learn/module-01")
+    block = page.locator(".code-block").filter(visible=True).first
+    block.get_by_role("button", name="Copy code").click()
+    expect(block.get_by_role("button", name="Copied")).to_be_visible()
+    copied = page.evaluate("navigator.clipboard.readText()")
+    assert copied.strip() == block.locator("pre").inner_text().strip()
+    expect(block.get_by_role("button", name="Copy code")).to_be_visible(timeout=4_000)
+
+
+def test_os_tabs_switch_and_persist(page: Page):
+    page.goto("/learn/module-00")
+    tabs = page.get_by_role("tablist", name="Operating system").first
+    expect(tabs.get_by_role("tab", name="Windows (PowerShell)")).to_have_attribute("aria-selected", "true")
+    tabs.get_by_role("tab", name="macOS (Terminal)").click()
+    panel = page.get_by_role("tabpanel", name="macOS (Terminal)").first
+    expect(panel).to_contain_text("source .venv/bin/activate")
+    page.reload()
+    expect(
+        page.get_by_role("tablist", name="Operating system").first.get_by_role("tab", name="macOS (Terminal)")
+    ).to_have_attribute("aria-selected", "true")
+
+
+def test_lesson_meta(page: Page):
+    page.goto("/learn/module-01")
+    meta = page.get_by_role("region", name="About this module")
+    expect(meta).to_contain_text("40 minutes")
+    expect(meta).to_contain_text("Beginner")
+    expect(meta.get_by_role("listitem")).to_have_count(3)
+
+
+def test_report_link(page: Page):
+    page.goto("/learn/module-01")
+    link = page.get_by_role("link", name="Report a problem with this lesson")
+    expect(link).to_have_attribute("href", re.compile(r"/issues/new\?template=lesson\.md&title=%5BModule%201%5D"))
+    expect(link).to_have_attribute("target", "_blank")
