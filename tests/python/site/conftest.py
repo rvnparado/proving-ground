@@ -18,6 +18,8 @@ PUBLIC_PAGES = [
     "/login",
     "/signup",
     "/playground/dynamic",
+    "/about",
+    "/changelog",
 ]
 
 

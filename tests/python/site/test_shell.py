@@ -29,7 +29,7 @@ def test_theme_toggle_persists(page: Page):
 
 
 def test_niche_switcher_options(page: Page):
-    page.goto("/")
+    page.goto("/login")
     switcher = page.get_by_role("combobox", name="Niche")
     expect(switcher).to_have_value("fintech")
     expect(switcher.get_by_role("option", name="Fintech")).to_be_enabled()
@@ -38,7 +38,7 @@ def test_niche_switcher_options(page: Page):
 
 
 def test_disabled_niche_param_falls_back_to_fintech(page: Page):
-    page.goto("/?niche=ecommerce")
+    page.goto("/login?niche=ecommerce")
     expect(page.get_by_role("combobox", name="Niche")).to_have_value("fintech")
     expect(page.get_by_test_id("practice-badge")).to_have_text(BADGE_TEXT)
 
@@ -70,16 +70,29 @@ def test_landing_content(page: Page):
         "href", re.compile(r"^https://github\.com/")
     )
     modules = page.get_by_role("list", name="Course modules").get_by_role("listitem")
-    expect(modules).to_have_count(11)
+    expect(modules).to_have_count(4)
     for i in range(4):
         expect(modules.nth(i).get_by_role("link")).to_have_attribute("href", f"/learn/module-0{i}")
-    for i in range(4, 11):
-        expect(modules.nth(i)).to_contain_text("Coming soon")
-        expect(modules.nth(i).get_by_role("link")).to_have_count(0)
+    expect(page.get_by_test_id("landing-roadmap-link")).to_have_attribute("href", "/learn#roadmap")
+
+
+@pytest.mark.parametrize("path", ["/", "/learn", "/learn/module-01", "/about"])
+def test_practice_controls_hidden_off_bank_pages(page: Page, path: str):
+    page.goto(path)
+    expect(page.get_by_role("combobox", name="Niche")).to_have_count(0)
+    expect(page.get_by_role("button", name="Reset practice data")).to_have_count(0)
+    expect(page.get_by_test_id("theme-toggle")).to_be_visible()
+
+
+@pytest.mark.parametrize("path", ["/login", "/signup", "/playground/dynamic"])
+def test_practice_controls_on_bank_pages(page: Page, path: str):
+    page.goto(path)
+    expect(page.get_by_role("combobox", name="Niche")).to_be_visible()
+    expect(page.get_by_role("button", name="Reset practice data")).to_be_visible()
 
 
 def test_reset_button(page: Page):
-    page.goto("/?now=2026-01-15&motion=off")
+    page.goto("/login?now=2026-01-15&motion=off")
     page.get_by_role("button", name="Reset practice data").click()
     expect(page.get_by_role("status").filter(has_text="Practice data reset")).to_be_visible()
     expect(page.locator("html")).to_have_attribute("data-motion", "on")

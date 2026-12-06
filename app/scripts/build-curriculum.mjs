@@ -113,3 +113,22 @@ if (problems.length) {
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify({ modules }, null, 2) + "\n");
 console.log(`curriculum: ${Object.keys(modules).length} module(s) → src/generated/curriculum.json`);
+
+// The changelog lives at the repo root for GitHub readers; /changelog renders it from this JSON.
+const CHANGELOG = join(here, "..", "..", "CHANGELOG.md");
+const CHANGELOG_OUT = join(here, "..", "src", "generated", "changelog.json");
+const changelogText = readFileSync(CHANGELOG, "utf8").replace(/\r\n/g, "\n");
+const releases = changelogText
+  .split(/^## /m)
+  .slice(1)
+  .map((chunk) => {
+    const [head, ...body] = chunk.split("\n");
+    const m = head.match(/^(\d+\.\d+\.\d+) · (\d{4}-\d{2}-\d{2})$/);
+    if (!m) {
+      console.error(`CHANGELOG.md: release heading must be "## X.Y.Z · YYYY-MM-DD", got "## ${head}"`);
+      process.exit(1);
+    }
+    return { version: m[1], date: m[2], body: body.join("\n").trim() };
+  });
+writeFileSync(CHANGELOG_OUT, JSON.stringify({ releases }, null, 2) + "\n");
+console.log(`changelog: ${releases.length} release(s) → src/generated/changelog.json`);
