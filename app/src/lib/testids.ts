@@ -42,6 +42,13 @@ export const TESTIDS = {
     osTab: (os: string) => `os-tab-${os}`,
     lessonMeta: "lesson-meta",
     reportLink: "lesson-report-link",
+    exerciseDone: (n: number) => `exercise-done-${n}`,
+    moduleSkip: "module-skip",
+    moduleSkippedNote: "module-skipped-note",
+    moduleSkipNext: "module-skip-next",
+    moduleReset: "module-reset",
+    moduleDone: "module-done",
+    moduleStatus: (n: number) => `module-status-${String(n).padStart(2, "0")}`,
   },
   playground: {
     loadData: "playground-load-data",

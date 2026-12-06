@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { HintTiers } from "@/components/learn/HintTiers";
 import { Markdown } from "@/components/learn/Markdown";
 import { PracticeLayout, PracticeTopline } from "@/components/learn/PracticePanel";
+import { ExerciseDone, MarkStarted, ModuleDone, ModuleSkip } from "@/components/learn/Progress";
 import { ShowSolution } from "@/components/learn/ShowSolution";
 import { getLesson, solutionUrl, type Lesson } from "@/lib/curriculum";
 import { LESSON_META, MODULES, PRACTICE_PAGES, REPO_URL } from "@/lib/modules";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/learn/[module]">)
   return { title: found ? `${found.lesson.title} · Proving Ground` : "Page not found · Proving Ground" };
 }
 
-function LessonMeta({ n }: { n: number }) {
+function LessonMeta({ n, slug }: { n: number; slug: string }) {
   const meta = LESSON_META[n];
   if (!meta) return null;
   return (
@@ -39,8 +40,14 @@ function LessonMeta({ n }: { n: number }) {
           ))}
         </ul>
       </div>
+      <ModuleSkip slug={slug} next={nextOf(n)} />
     </section>
   );
+}
+
+function nextOf(n: number): { slug: string; n: number } | null {
+  const next = MODULES.find((m) => m.n === n + 1 && m.available);
+  return next ? { slug: next.slug, n: next.n } : null;
 }
 
 function reportUrl(n: number): string {
@@ -56,6 +63,7 @@ function YourTurn({ lesson }: { lesson: Lesson }) {
           <h3 id={`exercise-${ex.n}-title`}>
             Exercise {ex.n}: {ex.title}
           </h3>
+          <ExerciseDone slug={lesson.slug} n={ex.n} />
           <Markdown text={ex.task} />
           <HintTiers
             n={ex.n}
@@ -97,7 +105,8 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
           <PracticeTopline />
         </div>
         <h1 id="lesson-title">{lesson.title}</h1>
-        <LessonMeta n={meta.n} />
+        <MarkStarted slug={meta.slug} />
+        <LessonMeta n={meta.n} slug={meta.slug} />
         {lesson.segments.map((segment, i) => {
           switch (segment.type) {
             case "md":
@@ -125,6 +134,7 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
           }
         })}
         <div className="lesson-end">
+          <ModuleDone slug={meta.slug} />
           <a
             href={reportUrl(meta.n)}
             target="_blank"

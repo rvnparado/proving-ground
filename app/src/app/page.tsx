@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { CourseList } from "@/components/landing/CourseList";
 import { StepBridge } from "@/components/landing/StepBridge";
+import { ContinueCta } from "@/components/learn/Progress";
 import { REPO_URL } from "@/lib/modules";
 import { TESTIDS } from "@/lib/testids";
 
@@ -16,9 +16,7 @@ export default function Home() {
             built to be tested.
           </p>
           <div className="hero-actions">
-            <Link href="/learn/module-00" className="button-primary" data-testid={TESTIDS.landing.startModule0}>
-              Start Module 0
-            </Link>
+            <ContinueCta />
             <a href={REPO_URL} className="button-secondary" data-testid={TESTIDS.landing.github}>
               View on GitHub
             </a>

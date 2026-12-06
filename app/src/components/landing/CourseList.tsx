@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ModuleStatus } from "@/components/learn/Progress";
+import { getLesson } from "@/lib/curriculum";
 import { MODULES } from "@/lib/modules";
 import { TESTIDS } from "@/lib/testids";
 
@@ -25,6 +27,7 @@ export function CourseList({ variant, testId }: { variant: "home" | "learn"; tes
                 </Link>
               </h3>
               <p>{m.summary}</p>
+              <ModuleStatus slug={m.slug} n={m.n} total={getLesson(m.slug)?.lesson.exercises.length ?? 0} />
             </div>
           </li>
         ))}
