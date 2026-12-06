@@ -81,13 +81,18 @@ pip install -r tests/python/requirements.txt
 playwright install chromium
 ```
 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r tests/python/requirements.txt
+playwright install chromium
+```
+
 Your prompt now starts with `(.venv)`. That means the virtual environment is active. You need to activate it
 again (`.venv\Scripts\Activate.ps1`) every time you open a new terminal.
 
 > **If PowerShell says "running scripts is disabled on this system"**, run this once and try again:
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
->
-> **macOS:** `python3 -m venv .venv`, then `source .venv/bin/activate`.
 
 ## Concept: what a Playwright test looks like
 

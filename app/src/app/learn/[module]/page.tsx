@@ -7,7 +7,7 @@ import { Markdown } from "@/components/learn/Markdown";
 import { PracticeLayout, PracticeTopline } from "@/components/learn/PracticePanel";
 import { ShowSolution } from "@/components/learn/ShowSolution";
 import { getLesson, solutionUrl, type Lesson } from "@/lib/curriculum";
-import { MODULES, PRACTICE_PAGES } from "@/lib/modules";
+import { LESSON_META, MODULES, PRACTICE_PAGES, REPO_URL } from "@/lib/modules";
 import { COOKIE } from "@/lib/prefs";
 import { TESTIDS } from "@/lib/testids";
 
@@ -18,6 +18,33 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/learn/[module]">): Promise<Metadata> {
   const found = getLesson((await params).module);
   return { title: found ? `${found.lesson.title} · Proving Ground` : "Page not found · Proving Ground" };
+}
+
+function LessonMeta({ n }: { n: number }) {
+  const meta = LESSON_META[n];
+  if (!meta) return null;
+  return (
+    <section className="lesson-meta" aria-label="About this module" data-testid={TESTIDS.learn.lessonMeta}>
+      <dl>
+        <dt>Time</dt>
+        <dd>About {meta.minutes} minutes</dd>
+        <dt>Level</dt>
+        <dd>{meta.level}</dd>
+      </dl>
+      <div>
+        <h2>You will learn</h2>
+        <ul>
+          {meta.learn.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function reportUrl(n: number): string {
+  return `${REPO_URL}/issues/new?template=lesson.md&title=${encodeURIComponent(`[Module ${n}] `)}`;
 }
 
 function YourTurn({ lesson }: { lesson: Lesson }) {
@@ -70,6 +97,7 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
           <PracticeTopline />
         </div>
         <h1 id="lesson-title">{lesson.title}</h1>
+        <LessonMeta n={meta.n} />
         {lesson.segments.map((segment, i) => {
           switch (segment.type) {
             case "md":
@@ -96,6 +124,17 @@ export default async function ModulePage({ params }: PageProps<"/learn/[module]"
               return <YourTurn key={i} lesson={lesson} />;
           }
         })}
+        <div className="lesson-end">
+          <a
+            href={reportUrl(meta.n)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="report-link"
+            data-testid={TESTIDS.learn.reportLink}
+          >
+            Report a problem with this lesson
+          </a>
+        </div>
         <nav className="lesson-pager" aria-label="Modules">
           {prev ? (
             <Link href={`/learn/${prev.slug}`} data-testid={TESTIDS.learn.prevModule}>

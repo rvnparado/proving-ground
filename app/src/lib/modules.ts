@@ -41,3 +41,43 @@ export const PRACTICE_PAGES: Record<number, string[]> = {
   2: ["/dashboard?now=2026-01-15"],
   3: ["/playground/dynamic", "/dashboard?now=2026-01-15"],
 };
+
+/** Shown at the top of each lesson: rough time, level and what the learner will be able to do. */
+export const LESSON_META: Record<number, { minutes: number; level: "Beginner"; learn: [string, string, string] }> = {
+  0: {
+    minutes: 45,
+    level: "Beginner",
+    learn: [
+      "Install Python, VS Code and Playwright",
+      "Run a test, and record one with codegen",
+      "Open a trace to see what a test did, step by step",
+    ],
+  },
+  1: {
+    minutes: 40,
+    level: "Beginner",
+    learn: [
+      "Find fields and buttons the way a user would: by role and label",
+      "Type, click, tick and choose from a dropdown",
+      "Why a locator that matches two elements fails, and how to fix it",
+    ],
+  },
+  2: {
+    minutes: 35,
+    level: "Beginner",
+    learn: [
+      "Turn the Expected result column into assertions",
+      "Check exact text, counts and states with expect()",
+      "Read a failing assertion's message and find the cause",
+    ],
+  },
+  3: {
+    minutes: 40,
+    level: "Beginner",
+    learn: [
+      "Wait for spinners, slow data and late buttons without sleep",
+      "Check that something appears and then disappears",
+      "Wait for a network response before checking the page",
+    ],
+  },
+};

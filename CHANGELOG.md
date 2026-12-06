@@ -8,6 +8,8 @@ What changed, newest first.
 - The practice page beside each lesson, with a page picker.
 - About page, this changelog, a full footer and a link preview image.
 - The Proving Ground mark, used as the site icon.
+- Copy buttons on code, and Windows/macOS tabs for setup commands.
+- Time, level and goals at the top of each lesson, and a link to report a problem with a lesson.
 
 ### Changed
 - The niche picker and **Reset practice data** now appear only on Kaha Bank pages.

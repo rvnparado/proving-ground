@@ -38,6 +38,10 @@ export const TESTIDS = {
     practiceOpen: "learn-practice-open",
     practiceToggle: "learn-practice-toggle",
     practiceLink: "learn-practice-link",
+    codeCopy: "code-copy",
+    osTab: (os: string) => `os-tab-${os}`,
+    lessonMeta: "lesson-meta",
+    reportLink: "lesson-report-link",
   },
   playground: {
     loadData: "playground-load-data",
