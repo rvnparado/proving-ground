@@ -6,6 +6,7 @@ What changed, newest first.
 
 ### Added
 - The practice page beside each lesson, with a page picker.
+- Progress, kept in your browser: tick off exercises, mark a module done or skip it, and continue where you left off.
 - About page, this changelog, a full footer and a link preview image.
 - The Proving Ground mark, used as the site icon.
 - Copy buttons on code, and Windows/macOS tabs for setup commands.
