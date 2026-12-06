@@ -71,10 +71,21 @@ export const TESTIDS = {
     success: "signup-success",
     loginLink: "login-link",
   },
+  footer: {
+    home: "footer-home",
+    modules: "footer-modules",
+    roadmap: "footer-roadmap",
+    changelog: "footer-changelog",
+    about: "footer-about",
+    github: "footer-github-link",
+    report: "footer-report",
+    license: "footer-license",
+    version: "footer-version",
+  },
   landing: {
     startModule0: "start-module-0",
     github: "github-link",
     moduleLink: (n: number) => `module-link-${String(n).padStart(2, "0")}`,
-    footerGithub: "footer-github-link",
+    roadmapLink: "landing-roadmap-link",
   },
 } as const;

@@ -1,0 +1,382 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-motion="on" data-niche="fintech"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="https://proving-ground-khaki.vercel.app/_next/static/immutable/chunks/0s273-pq83692.css" data-precedence="next"/><title>Module 0: Setup and your first test · Proving Ground</title><meta name="description" content="A Playwright practice site and course for manual QA testers."/><link rel="icon" href="https://proving-ground-khaki.vercel.app/favicon.ico?favicon.38folom4sz_yx.ico" sizes="48x48" type="image/x-icon"/><meta name="next-size-adjust" content=""/>
+<style>
+.pg-mark { width: 1.5rem; height: 1.5rem; flex: none; }
+.wordmark { display: inline-flex; align-items: center; gap: .55rem; }
+
+/* strip */
+.mock-strip { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 80; display: flex;
+  flex-wrap: wrap; gap: .35rem; align-items: center; padding: .4rem .5rem .4rem .9rem; font-size: .78rem; max-width: 96vw;
+  background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--amber); border-radius: 999px; }
+.mock-strip a, .mock-strip button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: .25rem .65rem; cursor: pointer; text-decoration: none; }
+.mock-strip [aria-current="page"], .mock-strip button[aria-pressed="true"] { background: var(--mint); color: var(--on-mint); border-color: var(--mint); }
+.mock-strip .sep { width: 1px; height: 1.2rem; background: var(--line); margin: 0 .2rem; }
+
+/* progress badges */
+.pg-badge { display: inline-block; margin-top: .55rem; min-height: 1.5rem; font-size: .8rem; line-height: 1.5rem; padding: 0 .55rem;
+  border-radius: 999px; border: 1px solid transparent; }
+.pg-badge:empty { padding: 0; border: 0; }
+.pg-badge[data-s="done"] { color: var(--mint-text); border-color: color-mix(in oklab, var(--mint) 45%, transparent); }
+.pg-badge[data-s="skipped"] { color: var(--text-muted); border-color: var(--line); }
+.pg-badge[data-s="started"] { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, transparent); }
+
+/* roadmap */
+.roadmap-line { margin-top: 1.5rem; }
+.roadmap-line a, .text-link { color: var(--mint-text); font-weight: 500; text-decoration: none; }
+.roadmap { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.roadmap h2 { font-size: 1.4rem; margin: 0 0 .35rem; }
+.roadmap > p { color: var(--text-muted); margin: 0 0 1.25rem; max-width: 60ch; }
+.roadmap ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: .25rem 2.5rem; padding: 0; list-style: none; }
+.roadmap li { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+.roadmap li strong { color: var(--text); font-weight: 500; display: block; }
+.roadmap li span.num { font-family: var(--font-mono); font-size: .85rem; padding-top: .1rem; }
+.roadmap li p { margin: .15rem 0 0; font-size: .9rem; }
+
+/* lesson box */
+.lesson-meta { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem 2rem; align-items: start; margin: 0 0 2rem;
+  padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--glass); }
+.lesson-meta dl { display: grid; grid-template-columns: auto auto; gap: .25rem 1rem; margin: 0; font-size: .92rem; }
+.lesson-meta dt { color: var(--text-muted); }
+.lesson-meta dd { margin: 0; font-weight: 500; }
+.lesson-meta h2 { font: 600 .92rem/1.3 var(--font-sans); margin: 0 0 .35rem; color: var(--text-muted); }
+.lesson-meta ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; line-height: 1.55; }
+.lesson-meta .actions { display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; }
+.skip-note { margin: -1rem 0 2rem; padding: .8rem 1rem; border-left: 3px solid var(--text-muted); background: var(--glass);
+  border-radius: var(--radius-md); font-size: .95rem; }
+.skip-note a, .skip-note button { color: var(--mint-text); background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: none; font-weight: 500; }
+
+/* code blocks */
+.code-wrap { position: relative; }
+.code-copy { position: absolute; top: .45rem; right: .45rem; height: 1.9rem; padding: 0 .55rem; font-size: .78rem; gap: .3rem;
+  color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md);
+  cursor: pointer; display: inline-flex; align-items: center; }
+.code-copy:hover { color: var(--text); }
+.os-tabs { margin: 0 0 .9rem; }
+.os-tabs [role="tablist"] { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; }
+.os-tabs [role="tab"] { font: inherit; font-size: .85rem; color: var(--text-muted); background: none; border: 0;
+  border-bottom: 2px solid transparent; padding: .45rem .75rem; cursor: pointer; margin-bottom: -1px; }
+.os-tabs [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--mint); }
+
+/* exercise tick */
+.exercise-done { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--text-muted); margin: -.25rem 0 .75rem; cursor: pointer; }
+.exercise-done input { width: 1.05rem; height: 1.05rem; accent-color: var(--mint); }
+.exercise.is-done { border-color: color-mix(in oklab, var(--mint) 40%, transparent); }
+
+/* lesson end */
+.lesson-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.lesson-end p { margin: 0; }
+.report-link { color: var(--text-muted); font-size: .9rem; }
+
+/* footer */
+.site-footer-v2 { border-top: 1px solid var(--line); margin-top: 2rem; }
+.site-footer-v2 .inner { max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; display: grid;
+  grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+.site-footer-v2 h2 { font: 600 .9rem/1 var(--font-sans); margin: 0 0 .8rem; color: var(--text); }
+.site-footer-v2 ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.site-footer-v2 a { color: var(--text-muted); text-decoration: none; font-size: .9rem; }
+.site-footer-v2 a:hover { color: var(--text); }
+.site-footer-v2 .brand p { color: var(--text-muted); font-size: .9rem; max-width: 36ch; margin: .6rem 0 0; }
+.site-footer-v2 .legal { max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem 4.5rem; color: var(--text-muted); font-size: .82rem;
+  border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 760px) { .site-footer-v2 .inner { grid-template-columns: 1fr 1fr; } .site-footer-v2 .brand { grid-column: 1 / -1; }
+  .lesson-meta { grid-template-columns: 1fr; } .lesson-meta .actions { align-items: flex-start; } }
+
+/* simple prose pages */
+.prose-page { max-width: 44rem; margin: 0 auto; padding: 2.5rem 0 3rem; line-height: 1.65; }
+.prose-page h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin: 0 0 1rem; }
+.prose-page .lede { font-size: 1.15rem; color: var(--text); }
+.prose-page h2 { font-size: 1.5rem; margin: 2.5rem 0 .6rem; }
+.prose-page p, .prose-page li { color: var(--text-muted); max-width: 68ch; }
+.prose-page ul { padding-left: 1.2rem; list-style: disc; display: grid; gap: .4rem; }
+.release { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2rem; }
+.release h2 { margin: 0; display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+.release time { font: 400 .9rem var(--font-sans); color: var(--text-muted); }
+.release h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; color: var(--text); }
+</style>
+</head><body data-page="lesson"><div hidden=""><!--$--><!--/$--></div><a href="#main" class="skip-link" data-testid="skip-to-content">Skip to content</a><header class="site-header"><p class="practice-badge" data-testid="practice-badge">Practice environment — not a real bank</p><div class="header-bar"><a class="wordmark" data-testid="nav-home" href="home.html"><svg class="pg-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h13l8 8v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 16.5l4.2 4.2L22.5 12" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Proving Ground</a><nav aria-label="Main" class="main-nav"><a data-testid="nav-learn" href="learn.html">Learn</a><a data-testid="nav-app" href="https://proving-ground-khaki.vercel.app/login">Kaha Bank</a><a data-testid="nav-playground" href="https://proving-ground-khaki.vercel.app/playground/dynamic">Playground</a></nav><div class="header-controls"><button type="button" aria-label="Switch to light theme" data-testid="theme-toggle" class="icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div></div></header><main id="main" class="site-main"><div class="lesson-layout" data-panel="open"><article class="lesson" aria-labelledby="lesson-title"><div class="lesson-topline"><p class="lesson-kicker"><a data-testid="nav-learn-breadcrumb" href="learn.html">Learn</a></p><a href="home.html" target="_blank" rel="noopener" class="practice-link" data-testid="learn-practice-link">Open practice page <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a></div><h1 id="lesson-title">Module 0: Setup and your first test</h1>
+<div class="lesson-meta" data-testid="lesson-meta">
+  <dl><dt>Time</dt><dd>About 45 minutes</dd><dt>Level</dt><dd>Beginner</dd></dl>
+  <div><h2>You will learn</h2><ul>
+    <li>Install Python, VS Code and Playwright on Windows</li>
+    <li>Run a test, and record one with codegen</li>
+    <li>Open a trace to see what a test did, step by step</li></ul></div>
+  <div class="actions"><button type="button" class="ghost-button" data-testid="module-skip">Skip this module</button></div>
+</div>
+<div class="skip-note" data-testid="module-skipped-note" hidden>You skipped this module.
+  <a href="#">Next: Module 1</a> or <button type="button" data-testid="module-reset">reset this module</button>.</div>
+<div class="lesson-md"><p>You already know how to test. You read a requirement, write steps, run them by hand and compare what
+happens with the expected result. This course keeps all of that. The only new thing is who clicks: instead
+of you, a small Python program does it, the same way every time, in a few seconds.</p>
+<p>By the end of this module you will have the tools installed, one test passing on your machine, a test
+recorded for you by Playwright&#x27;s recorder, and you will have opened a trace (a step-by-step replay of a
+test run).</p></div><section class="lesson-block ticket" aria-labelledby="ticket-title"><h2 id="ticket-title">Ticket</h2><p><strong>PG-100 · Smoke test the practice site</strong></p>
+<p><strong>User story:</strong> As a tester setting up automation, I want three quick checks that the site opens and its main
+links work, so that I know my tools are installed correctly before I write real tests.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ul>
+<li><strong>AC1:</strong> The home page opens and the browser tab title contains &quot;Proving Ground&quot;.</li>
+<li><strong>AC2:</strong> Clicking <strong>Start Module 0</strong> on the home page opens the Module 0 lesson (<code>/learn/module-00</code>).</li>
+<li><strong>AC3:</strong> Clicking <strong>Learn</strong> in the main navigation opens <code>/learn</code>, and the practice badge
+&quot;Practice environment — not a real bank&quot; is shown.</li>
+</ul></section><section class="lesson-block" aria-labelledby="test-case-title"><h2 id="test-case-title">Manual test case</h2><p><strong>TC-100 · Practice site smoke test</strong> · Precondition: the site is running at the base URL.</p>
+<div class="table-wrap"><table><thead><tr><th>Step</th><th>Action</th><th>Test data</th><th>Expected result</th></tr></thead><tbody><tr><td>1</td><td>Open the home page</td><td><code>/</code></td><td>The browser tab title contains &quot;Proving Ground&quot; (AC1)</td></tr><tr><td>2</td><td>Click the <strong>Start Module 0</strong> link</td><td>–</td><td>The address ends with <code>/learn/module-00</code> and the page heading says &quot;Module 0&quot; (AC2)</td></tr><tr><td>3</td><td>Go back to the home page and click <strong>Learn</strong> in the main navigation</td><td>–</td><td>The address ends with <code>/learn</code> (AC3)</td></tr><tr><td>4</td><td>Look at the green strip at the top of the page</td><td>–</td><td>It says &quot;Practice environment — not a real bank&quot; (AC3)</td></tr></tbody></table></div></section><div class="lesson-md"><h2>Words you will meet</h2>
+<div class="table-wrap"><table><thead><tr><th>Word</th><th>Plain meaning</th></tr></thead><tbody><tr><td><strong>Terminal</strong></td><td>A window where you type commands instead of clicking. On Windows this is <strong>PowerShell</strong> (or the terminal panel inside VS Code). On macOS it is <strong>Terminal</strong>.</td></tr><tr><td><strong>Python</strong></td><td>The programming language the tests are written in. You only need a small part of it.</td></tr><tr><td><strong>Package</strong></td><td>A ready-made piece of software for Python that you install with one command.</td></tr><tr><td><strong>pip</strong></td><td>Python&#x27;s installer for packages. <code>pip install something</code> downloads and installs it.</td></tr><tr><td><strong>Virtual environment (venv)</strong></td><td>A private folder of packages for one project, so this project&#x27;s packages don&#x27;t clash with anything else on your computer.</td></tr><tr><td><strong>Playwright</strong></td><td>The library that opens a real browser and clicks, types and checks things for you.</td></tr><tr><td><strong>pytest</strong></td><td>The test runner: it finds your test functions, runs them and prints which passed or failed.</td></tr><tr><td><strong>Test function</strong></td><td>A Python function whose name starts with <code>test_</code>. Each one is one test case.</td></tr><tr><td><strong>Fixture</strong></td><td>Something pytest prepares for your test before it runs. You will use the <code>page</code> fixture: a fresh browser tab, ready to go.</td></tr><tr><td><strong>Assertion</strong></td><td>The automated version of the Expected result column: a check that fails the test if the page is not as expected.</td></tr><tr><td><strong>Base URL</strong></td><td>The address of the site under test. It is set once in <code>tests/python/pytest.ini</code> (<code>http://localhost:3000</code>), so tests can write <code>page.goto(&quot;/&quot;)</code> instead of the full address.</td></tr></tbody></table></div>
+<h2>Set up your computer (Windows first)</h2>
+<p>Do these once. Each step ends with a check so you know it worked.</p>
+<h3>1. Install the tools</h3>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Get it from</th><th>Check (type in PowerShell)</th></tr></thead><tbody><tr><td>Python 3.12 or newer</td><td><a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-python-org-downloads">python.org/downloads</a>. In the installer, tick <strong>Add python.exe to PATH</strong>.</td><td><code>py --version</code></td></tr><tr><td>Git</td><td><a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-git-scm-com">git-scm.com</a></td><td><code>git --version</code></td></tr><tr><td>Node.js LTS (only to run the site on your own computer)</td><td><a href="https://nodejs.org/" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-nodejs-org">nodejs.org</a></td><td><code>node --version</code></td></tr><tr><td>VS Code</td><td><a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-code-visualstudio-com">code.visualstudio.com</a> and then the <strong>Python</strong> extension from the Extensions panel</td><td>Open VS Code; Python appears under Extensions as installed</td></tr></tbody></table></div>
+<blockquote>
+<p><strong>macOS:</strong> use the same links. In the commands below, type <code>python3</code> where Windows says <code>py</code>.</p>
+</blockquote>
+<h3>2. Get the project</h3>
+<p>Fork the repository on GitHub (the <strong>Fork</strong> button on the project page), then in PowerShell:</p>
+<pre><code class="language-powershell">cd $HOME
+git clone https://github.com/&lt;your-username&gt;/proving-ground.git
+cd proving-ground
+code .
+</code></pre>
+<p>The last command opens the project in VS Code. Use <strong>Terminal → New Terminal</strong> inside VS Code from now on.</p>
+<h3>3. Start the practice site</h3>
+<p>You can test the hosted site, or run it on your own computer. Running it yourself is faster and works offline:</p>
+<pre><code class="language-powershell">cd app
+npm install
+npm run dev
+</code></pre>
+<p>Leave this terminal open. Open <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-http-localhost-3000">http://localhost:3000</a> in your browser: you should see the
+Proving Ground home page with the green <strong>Practice environment — not a real bank</strong> strip at the top. Open a
+second terminal (the <strong>+</strong> in VS Code&#x27;s terminal panel) for the next steps.</p>
+<h3>4. Create a virtual environment and install the test packages</h3>
+<p>From the project folder (not <code>app</code>):</p>
+<div class="os-tabs" data-testid="os-tabs"><div role="tablist" aria-label="Operating system"><button role="tab" type="button" data-os="win" aria-selected="true">Windows (PowerShell)</button><button role="tab" type="button" data-os="mac" aria-selected="false">macOS (Terminal)</button></div><div role="tabpanel" data-os="win"><pre><code class="language-powershell">py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r tests/python/requirements.txt
+playwright install chromium
+</code></pre></div><div role="tabpanel" data-os="mac" hidden><pre><code class="language-bash">python3 -m venv .venv
+source .venv/bin/activate
+pip install -r tests/python/requirements.txt
+playwright install chromium
+</code></pre></div></div>
+<p>Your prompt now starts with <code>(.venv)</code>. That means the virtual environment is active. You need to activate it
+again (<code>.venv\Scripts\Activate.ps1</code>) every time you open a new terminal.</p>
+<blockquote>
+<p><strong>If PowerShell says &quot;running scripts is disabled on this system&quot;</strong>, run this once and try again:
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></p>
+</blockquote>
+<h2>Concept: what a Playwright test looks like</h2>
+<pre><code class="language-python">import re
+
+from playwright.sync_api import Page, expect
+
+
+def test_home_page_opens(page: Page):
+    page.goto(&quot;/&quot;)
+    expect(page).to_have_title(re.compile(&quot;Proving Ground&quot;))
+</code></pre>
+<p>Line by line:</p>
+<ul>
+<li><code>from playwright.sync_api import Page, expect</code> brings in the two things you need: <code>Page</code> (a browser tab) and
+<code>expect</code> (for assertions).</li>
+<li><code>def test_home_page_opens(page: Page):</code> defines a test. The name starts with <code>test_</code>, so pytest finds it.
+<code>page: Page</code> asks pytest for the <code>page</code> fixture.</li>
+<li><code>page.goto(&quot;/&quot;)</code> is step 1 of a manual test case: &quot;Open the home page&quot;. <code>/</code> means the base URL itself.</li>
+<li><code>expect(page).to_have_title(...)</code> is the Expected result. If the title does not contain &quot;Proving Ground&quot;
+within 5 seconds, the test fails and tells you what the title was instead.</li>
+</ul>
+<p><code>re.compile(&quot;Proving Ground&quot;)</code> means &quot;contains this text&quot; rather than &quot;is exactly this text&quot;. <code>re</code> is Python&#x27;s
+pattern-matching module. That is all you need to know about it for now.</p>
+<h2>From manual step to code</h2>
+<div class="table-wrap"><table><thead><tr><th>Manual step</th><th>Code</th></tr></thead><tbody><tr><td>Open the home page</td><td><code>page.goto(&quot;/&quot;)</code></td></tr><tr><td>Check the browser tab title shows Proving Ground</td><td><code>expect(page).to_have_title(re.compile(&quot;Proving Ground&quot;))</code></td></tr><tr><td>Click the <strong>Start Module 0</strong> link</td><td><code>page.get_by_role(&quot;link&quot;, name=&quot;Start Module 0&quot;).click()</code></td></tr><tr><td>Check the lesson page opened</td><td><code>expect(page).to_have_url(re.compile(&quot;/learn/module-00&quot;))</code></td></tr><tr><td>Check the practice badge is shown</td><td><code>expect(page.get_by_test_id(&quot;practice-badge&quot;)).to_be_visible()</code></td></tr></tbody></table></div>
+<p><code>get_by_role(&quot;link&quot;, name=&quot;Start Module 0&quot;)</code> finds the element the way a person would describe it: &quot;the link
+called Start Module 0&quot;. Module 1 is all about these <strong>locators</strong> (ways to find an element).</p></div><section class="lesson-block your-turn" aria-labelledby="your-turn-title"><h2 id="your-turn-title">Your turn</h2><section class="exercise" aria-labelledby="exercise-1-title"><h3 id="exercise-1-title">Exercise <!-- -->1<!-- -->: <!-- -->The home page opens</h3><label class="exercise-done"><input type="checkbox" data-ex="1" data-testid="exercise-done-1"> I've done this exercise</label><p>In <code>tests/python/attempts/test_module00.py</code>, write <code>test_home_page_title</code>: open the home page and check that
+the title contains &quot;Proving Ground&quot; (AC1). Use the example in the Concept section as your starting point, then
+change one letter in the expected title and run it again, so you see what a failure looks like.</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 1"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-nudge" title="What to think about" data-testid="hint-1-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-tool" disabled="" title="Open Nudge first" data-testid="hint-1-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-1-almost" disabled="" title="Open Tool first" data-testid="hint-1-almost">Almost</button></div><div id="hint-1-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-1-nudge-body"><p class="hint-label">Nudge</p><p>A test is two parts: do something, then check something. Here the &quot;do&quot; is opening the page and the &quot;check&quot; is
+the tab title. What address is the home page, given that the base URL is already set?</p></div><div id="hint-1-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-1-tool-body"><p class="hint-label">Tool</p><ul>
+<li><code>page.goto(path)</code> opens a page. With the base URL set, <code>&quot;/&quot;</code> is the home page.</li>
+<li><code>expect(page).to_have_title(...)</code> checks the tab title. Wrap the text in <code>re.compile(...)</code> to mean &quot;contains&quot;.</li>
+<li>Don&#x27;t forget <code>import re</code> and <code>from playwright.sync_api import Page, expect</code> at the top of the file.</li>
+</ul></div><div id="hint-1-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-1-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">import re
+
+from playwright.sync_api import Page, expect
+
+
+def test_home_page_title(page: Page):
+    page.goto(&quot;/&quot;)
+    expect(page).____(re.compile(&quot;Proving Ground&quot;))
+</code></pre></div></div></section><section class="exercise" aria-labelledby="exercise-2-title"><h3 id="exercise-2-title">Exercise <!-- -->2<!-- -->: <!-- -->Start Module 0</h3><label class="exercise-done"><input type="checkbox" data-ex="2" data-testid="exercise-done-2"> I've done this exercise</label><p>Write <code>test_start_module_0</code>: on the home page, click <strong>Start Module 0</strong> and check you land on the Module 0
+lesson (AC2).</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 2"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-nudge" title="What to think about" data-testid="hint-2-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-tool" disabled="" title="Open Nudge first" data-testid="hint-2-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-2-almost" disabled="" title="Open Tool first" data-testid="hint-2-almost">Almost</button></div><div id="hint-2-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-2-nudge-body"><p class="hint-label">Nudge</p><p>How would you tell a colleague which thing to click? &quot;The link called Start Module 0.&quot; Playwright lets you
+find it in exactly those words. After the click, what tells you that you arrived: the address, the heading, or
+both?</p></div><div id="hint-2-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-2-tool-body"><p class="hint-label">Tool</p><ul>
+<li><code>page.get_by_role(&quot;link&quot;, name=&quot;Start Module 0&quot;)</code> finds the link. Add <code>.click()</code> to click it.</li>
+<li><code>expect(page).to_have_url(re.compile(&quot;/learn/module-00&quot;))</code> checks the address.</li>
+<li>Bonus check: <code>expect(page.get_by_role(&quot;heading&quot;, level=1)).to_contain_text(&quot;Module 0&quot;)</code>.</li>
+</ul></div><div id="hint-2-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-2-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_start_module_0(page: Page):
+    page.goto(&quot;/&quot;)
+    page.get_by_role(&quot;link&quot;, name=&quot;Start Module 0&quot;).____()
+    expect(page).to_have_url(re.compile(&quot;/learn/module-00&quot;))
+</code></pre></div></div></section><section class="exercise" aria-labelledby="exercise-3-title"><h3 id="exercise-3-title">Exercise <!-- -->3<!-- -->: <!-- -->Record a test with codegen</h3><label class="exercise-done"><input type="checkbox" data-ex="3" data-testid="exercise-done-3"> I've done this exercise</label><p>Use codegen to record AC3: start on the home page, click <strong>Learn</strong> in the main navigation, and record an
+assertion that the practice badge is visible. Clean the recording up into <code>test_learn_link_shows_badge</code>, using
+<code>page.goto(&quot;/&quot;)</code> instead of the full address. Then run it with <code>--tracing on</code> and open the trace.</p><div class="hints"><div class="hint-buttons" role="group" aria-label="Hints for exercise 3"><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-nudge" title="What to think about" data-testid="hint-3-nudge">Nudge</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-tool" disabled="" title="Open Nudge first" data-testid="hint-3-tool">Tool</button><button type="button" class="hint-button" aria-expanded="false" aria-controls="hint-3-almost" disabled="" title="Open Tool first" data-testid="hint-3-almost">Almost</button></div><div id="hint-3-nudge" class="hint-body hint-body--nudge" hidden="" data-testid="hint-3-nudge-body"><p class="hint-label">Nudge</p><p>Codegen records clicks well and assertions only when you ask for them. Plan the three things to capture before
+you start: open the page, click Learn, check the badge. Afterwards, compare what codegen wrote with how you
+would describe each step out loud.</p></div><div id="hint-3-tool" class="hint-body hint-body--tool" hidden="" data-testid="hint-3-tool-body"><p class="hint-label">Tool</p><ul>
+<li>Start the recorder: <code>playwright codegen --target python-pytest http://localhost:3000</code>.</li>
+<li>In the Inspector toolbar, <strong>Assert visibility</strong> then click the green badge strip records an <code>expect(...)</code>.</li>
+<li>The badge has the test ID <code>practice-badge</code>, so <code>page.get_by_test_id(&quot;practice-badge&quot;)</code> finds it.</li>
+<li>The Learn link sits inside the navigation called &quot;Main&quot;: <code>page.get_by_role(&quot;navigation&quot;, name=&quot;Main&quot;)</code>.</li>
+</ul></div><div id="hint-3-almost" class="hint-body hint-body--almost" hidden="" data-testid="hint-3-almost-body"><p class="hint-label">Almost</p><pre><code class="language-python">def test_learn_link_shows_badge(page: Page):
+    page.goto(&quot;/&quot;)
+    page.get_by_role(&quot;navigation&quot;, name=&quot;Main&quot;).get_by_role(&quot;link&quot;, name=&quot;Learn&quot;).click()
+    expect(page).to_have_url(re.compile(&quot;/learn$&quot;))
+    expect(page.get_by_test_id(&quot;practice-badge&quot;)).____(&quot;Practice environment — not a real bank&quot;)
+</code></pre></div></div></section><div class="solution-row"><p>Reference solution: <code>tests/python/solutions/test_<!-- -->module00<!-- -->.py</code></p><button type="button" class="ghost-button show-solution" data-testid="show-solution">Show solution</button><dialog class="solution-dialog" aria-labelledby="solution-title"><h2 id="solution-title">Before you look</h2><p>This shows the full answer. You learn far more by opening the hints one at a time and getting it working yourself, even slowly.</p><div class="dialog-actions"><button type="button" class="button-solid" data-testid="solution-keep-trying">Keep trying</button><a href="https://github.com/rvnparado/proving-ground/blob/main/tests/python/solutions/test_module00.py" target="_blank" rel="noopener noreferrer" class="button-secondary" data-testid="solution-link">Open the reference solution</a></div></dialog></div></section><div class="lesson-md"><h3>How to run your tests</h3>
+<p>Your work goes in <code>tests/python/attempts/test_module00.py</code>. Create that file in VS Code, write the test, then:</p>
+<pre><code class="language-powershell">pytest tests/python/attempts/test_module00.py --headed
+</code></pre>
+<p><code>--headed</code> shows the browser while the test runs. Leave it off and the browser runs invisibly, which is
+faster. A green <code>1 passed</code> means it worked. If it fails, pytest prints the step that failed and what it found
+instead.</p>
+<h3>Let Playwright write a test for you: codegen</h3>
+<p><strong>Codegen</strong> (code generator) is a recorder. It opens a browser, you click around, and it writes the Python for
+each click.</p>
+<pre><code class="language-powershell">playwright codegen --target python-pytest http://localhost:3000
+</code></pre>
+<p>Two windows open: a browser and the <strong>Playwright Inspector</strong> with the code. Click through what you want to test
+and copy the code into your test file. Codegen records actions but not your expected results: you still add
+the <code>expect(...)</code> lines yourself. Use the <strong>Assert visibility</strong> and <strong>Assert text</strong> buttons in the toolbar to
+record them.</p>
+<h3>When a test fails: open the trace</h3>
+<p>A <strong>trace</strong> is a recording of the run: every step, a screenshot before and after, and what the page looked
+like. Run with tracing on:</p>
+<pre><code class="language-powershell">pytest tests/python/attempts/test_module00.py --tracing on
+playwright show-trace test-results\&lt;test-folder&gt;\trace.zip
+</code></pre>
+<p><code>&lt;test-folder&gt;</code> is the folder pytest created inside <code>test-results</code> (VS Code&#x27;s file explorer shows it). The trace
+viewer opens; click any step on the left to see the page at that moment. In everyday use, choose
+<code>--tracing retain-on-failure</code> so traces are only kept for failing tests.</p>
+<h2>AI round</h2>
+<p>Now ask an AI assistant (Claude, ChatGPT, Copilot) to write the same tests. Give it this prompt:</p>
+<blockquote>
+<p>Write pytest tests using Playwright&#x27;s sync Python API for a site at base URL <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" data-testid="lesson-link-http-localhost-3000">http://localhost:3000</a>.
+Test 1: the home page title contains &quot;Proving Ground&quot;. Test 2: clicking the link &quot;Start Module 0&quot; opens
+/learn/module-00. Test 3: clicking &quot;Learn&quot; in the main navigation opens /learn and the element with test ID
+&quot;practice-badge&quot; says &quot;Practice environment — not a real bank&quot;. Use the <code>page</code> fixture and <code>expect</code>.</p>
+</blockquote>
+<p>Review its answer like a pull request reviewer. Check:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does it use <code>page.goto(&quot;/&quot;)</code> with the base URL, or did it hard-code <code>http://localhost:3000</code> in every test?</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does every test have an <code>expect(...)</code> assertion? A test that only clicks proves nothing.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does it use <code>time.sleep(...)</code> or <code>page.wait_for_timeout(...)</code>? It should not: <code>expect</code> already waits.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does it find elements by role and name, or by fragile CSS like <code>div &gt; a:nth-child(2)</code>?</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->Does it run? Paste it into your attempts file and run it.</li>
+</ul>
+<h2>Done when</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->All three exercises pass: <code>pytest tests/python/attempts/test_module00.py</code> shows <code>3 passed</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->They pass three times in a row (run the command three times). A test that passes &quot;most of the time&quot; is
+broken.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->You opened one trace and found the step where the page changed.</li>
+<li class="task-list-item"><input type="checkbox" disabled="" node="[object Object]" aria-label="Checklist item" data-testid="lesson-checklist-item"/> <!-- -->You pushed your branch and opened a pull request; the <code>e2e</code> check is green.</li>
+</ul></div>
+<div class="lesson-end">
+  <p><button type="button" class="button-primary" data-testid="module-done" style="border:0;cursor:pointer">Mark module done</button></p>
+  <a class="report-link" data-testid="lesson-report-link" target="_blank" rel="noopener"
+     href="https://github.com/rvnparado/proving-ground/issues/new?template=lesson.md&amp;title=%5BModule%200%5D%20">Report a problem with this lesson</a>
+</div>
+<nav class="lesson-pager" aria-label="Modules"><span></span><a data-testid="next-module" href="https://proving-ground-khaki.vercel.app/learn/module-01">Next: Module <!-- -->1</a></nav></article><aside class="practice-panel" aria-labelledby="practice-title" data-testid="learn-practice-panel"><div class="practice-bar"><h2 id="practice-title">Practice page</h2><label for="practice-select" class="sr-only">Practice page</label><select id="practice-select" data-testid="learn-practice-select"><option value="/" selected="">/</option><option value="/learn">/learn</option></select><button type="button" class="icon-button" aria-label="Open practice page in a new tab" title="Open in a new tab" data-testid="learn-practice-open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button><button type="button" class="icon-button" aria-label="Hide practice page" title="Hide practice page" data-testid="learn-practice-toggle"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-right-close" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path><path d="m8 9 3 3-3 3"></path></svg></button></div><iframe src="https://proving-ground-khaki.vercel.app/" title="Practice page: /" class="practice-frame" data-testid="learn-practice-frame"></iframe></aside></div><!--$--><!--/$--></main>
+<footer class="site-footer-v2" data-testid="site-footer">
+  <div class="inner">
+    <div class="brand">
+      <a class="wordmark" href="home.html" style="color:var(--text);font-weight:600"><svg class="pg-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h13l8 8v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 16.5l4.2 4.2L22.5 12" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Proving Ground</a>
+      <p>A free Playwright course and practice site for manual QA testers.</p>
+    </div>
+    <nav aria-label="Learn"><h2>Learn</h2><ul>
+      <li><a href="learn.html">Modules</a></li><li><a href="learn.html#roadmap">Roadmap</a></li>
+      <li><a href="changelog.html">Changelog</a></li></ul></nav>
+    <nav aria-label="Project"><h2>Project</h2><ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground">GitHub</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground/blob/main/LICENSE">MIT licence</a></li></ul></nav>
+  </div>
+  <div class="legal"><span>Kaha Bank is fictional: no real bank, money or personal data is involved.</span><span>v1.1.0</span></div>
+</footer>
+<div role="status" aria-live="polite" class="toast-region" data-testid="toast"></div>
+<div class="mock-strip" role="group" aria-label="Mockup">
+  Mockup
+  <a href="home.html" data-p="home">Home</a><a href="learn.html" data-p="learn">Learn</a>
+  <a href="lesson.html" data-p="lesson">Lesson</a><a href="about.html" data-p="about">About</a>
+  <a href="changelog.html" data-p="changelog">Changelog</a>
+  <span class="sep"></span>
+  <button type="button" data-v="fresh">First visit</button>
+  <button type="button" data-v="returning">Returning learner</button>
+</div>
+<script>
+const PAGE = document.body.dataset.page;
+document.querySelectorAll('.mock-strip a').forEach(a => { if (a.dataset.p === PAGE) a.setAttribute('aria-current', 'page'); });
+const KEY = 'pg_progress_mock';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const write = (p) => { localStorage.setItem(KEY, JSON.stringify(p)); render(); };
+const EX_COUNT = { 'module-00': 3, 'module-01': 4, 'module-02': 4, 'module-03': 5 };
+const ORDER = ['module-00', 'module-01', 'module-02', 'module-03'];
+function badge(slug, p) {
+  const m = p[slug]; if (!m) return ['', ''];
+  if (m.status === 'done') return ['done', 'Done'];
+  if (m.status === 'skipped') return ['skipped', 'Skipped'];
+  return ['started', `In progress · ${(m.exercises || []).length}/${EX_COUNT[slug]}`];
+}
+function render() {
+  const p = read();
+  document.querySelectorAll('[data-module-badge]').forEach(el => { const [s, t] = badge(el.dataset.moduleBadge, p); el.dataset.s = s; el.textContent = t; });
+  const cta = document.querySelector('[data-testid="start-module-0"]');
+  if (cta) {
+    const next = ORDER.find(s => !p[s] || (p[s].status !== 'done' && p[s].status !== 'skipped'));
+    if (!Object.keys(p).length) { cta.textContent = 'Start Module 0'; cta.href = 'lesson.html'; }
+    else if (next) { cta.textContent = 'Continue Module ' + Number(next.slice(-2)); cta.href = next === 'module-00' ? 'lesson.html' : 'lesson.html'; }
+    else { cta.textContent = 'Review the course'; cta.href = 'learn.html'; }
+  }
+  document.querySelectorAll('.mock-strip button').forEach(b => b.setAttribute('aria-pressed',
+    (b.dataset.v === 'fresh') === !Object.keys(p).length));
+  if (window.renderLesson) window.renderLesson(p);
+}
+document.querySelector('[data-v=fresh]').onclick = () => write({});
+document.querySelector('[data-v=returning]').onclick = () => write({ 'module-00': { status: 'done', exercises: [1, 2, 3] },
+  'module-01': { status: 'started', exercises: [1, 2] } });
+window.pgRead = read; window.pgWrite = write;
+render();
+</script>
+
+<script>
+document.querySelectorAll('.lesson pre').forEach(pre => {
+  const wrap = document.createElement('div'); wrap.className = 'code-wrap'; pre.replaceWith(wrap); wrap.append(pre);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'code-copy'; b.textContent = 'Copy';
+  b.setAttribute('aria-label', 'Copy code'); b.dataset.testid = 'code-copy';
+  b.onclick = async () => { try { await navigator.clipboard.writeText(pre.innerText); } catch {} b.textContent = 'Copied';
+    setTimeout(() => b.textContent = 'Copy', 2000); };
+  wrap.append(b);
+});
+const setOs = (os) => { localStorage.setItem('pg_os_mock', os);
+  document.querySelectorAll('.os-tabs [role=tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.os === os));
+  document.querySelectorAll('.os-tabs [role=tabpanel]').forEach(p => p.hidden = p.dataset.os !== os); };
+document.querySelectorAll('.os-tabs [role=tab]').forEach(t => t.onclick = () => setOs(t.dataset.os));
+setOs(localStorage.getItem('pg_os_mock') || 'win');
+const SLUG = 'module-00';
+window.renderLesson = (p) => {
+  const m = p[SLUG] || {}; const ex = m.exercises || [];
+  document.querySelectorAll('[data-ex]').forEach(cb => { cb.checked = ex.includes(+cb.dataset.ex);
+    cb.closest('.exercise').classList.toggle('is-done', cb.checked); });
+  document.querySelector('[data-testid=module-skipped-note]').hidden = m.status !== 'skipped';
+  document.querySelector('[data-testid=module-skip]').hidden = m.status === 'skipped' || m.status === 'done';
+  const done = document.querySelector('[data-testid=module-done]');
+  done.textContent = m.status === 'done' ? 'Done. Reset this module' : 'Mark module done';
+};
+const upd = (fn) => { const p = window.pgRead(); const m = p[SLUG] || { status: 'started', exercises: [] }; fn(m); p[SLUG] = m; window.pgWrite(p); };
+document.querySelectorAll('[data-ex]').forEach(cb => cb.onchange = () => upd(m => {
+  const n = +cb.dataset.ex; m.exercises = cb.checked ? [...new Set([...(m.exercises || []), n])] : (m.exercises || []).filter(x => x !== n);
+  if (m.status !== 'done' && m.status !== 'skipped') m.status = 'started'; }));
+document.querySelector('[data-testid=module-skip]').onclick = () => upd(m => m.status = 'skipped');
+document.querySelector('[data-testid=module-reset]').onclick = () => { const p = window.pgRead(); delete p[SLUG]; window.pgWrite(p); };
+document.querySelector('[data-testid=module-done]').onclick = () => {
+  const p = window.pgRead(); if (p[SLUG]?.status === 'done') { delete p[SLUG]; window.pgWrite(p); } else upd(m => m.status = 'done'); };
+window.renderLesson(window.pgRead());
+</script>
+</body></html>

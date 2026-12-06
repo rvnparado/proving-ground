@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en" data-theme="dark" data-motion="on" data-niche="fintech"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="https://proving-ground-khaki.vercel.app/_next/static/immutable/chunks/0s273-pq83692.css" data-precedence="next"/><title>Proving Ground</title><meta name="description" content="A Playwright practice site and course for manual QA testers."/><link rel="icon" href="https://proving-ground-khaki.vercel.app/favicon.ico?favicon.38folom4sz_yx.ico" sizes="48x48" type="image/x-icon"/><meta name="next-size-adjust" content=""/>
+<style>
+.pg-mark { width: 1.5rem; height: 1.5rem; flex: none; }
+.wordmark { display: inline-flex; align-items: center; gap: .55rem; }
+
+/* strip */
+.mock-strip { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 80; display: flex;
+  flex-wrap: wrap; gap: .35rem; align-items: center; padding: .4rem .5rem .4rem .9rem; font-size: .78rem; max-width: 96vw;
+  background: var(--surface-2); color: var(--text-muted); border: 1px dashed var(--amber); border-radius: 999px; }
+.mock-strip a, .mock-strip button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: .25rem .65rem; cursor: pointer; text-decoration: none; }
+.mock-strip [aria-current="page"], .mock-strip button[aria-pressed="true"] { background: var(--mint); color: var(--on-mint); border-color: var(--mint); }
+.mock-strip .sep { width: 1px; height: 1.2rem; background: var(--line); margin: 0 .2rem; }
+
+/* progress badges */
+.pg-badge { display: inline-block; margin-top: .55rem; min-height: 1.5rem; font-size: .8rem; line-height: 1.5rem; padding: 0 .55rem;
+  border-radius: 999px; border: 1px solid transparent; }
+.pg-badge:empty { padding: 0; border: 0; }
+.pg-badge[data-s="done"] { color: var(--mint-text); border-color: color-mix(in oklab, var(--mint) 45%, transparent); }
+.pg-badge[data-s="skipped"] { color: var(--text-muted); border-color: var(--line); }
+.pg-badge[data-s="started"] { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, transparent); }
+
+/* roadmap */
+.roadmap-line { margin-top: 1.5rem; }
+.roadmap-line a, .text-link { color: var(--mint-text); font-weight: 500; text-decoration: none; }
+.roadmap { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.roadmap h2 { font-size: 1.4rem; margin: 0 0 .35rem; }
+.roadmap > p { color: var(--text-muted); margin: 0 0 1.25rem; max-width: 60ch; }
+.roadmap ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: .25rem 2.5rem; padding: 0; list-style: none; }
+.roadmap li { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; padding: .7rem 0; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+.roadmap li strong { color: var(--text); font-weight: 500; display: block; }
+.roadmap li span.num { font-family: var(--font-mono); font-size: .85rem; padding-top: .1rem; }
+.roadmap li p { margin: .15rem 0 0; font-size: .9rem; }
+
+/* lesson box */
+.lesson-meta { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem 2rem; align-items: start; margin: 0 0 2rem;
+  padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--glass); }
+.lesson-meta dl { display: grid; grid-template-columns: auto auto; gap: .25rem 1rem; margin: 0; font-size: .92rem; }
+.lesson-meta dt { color: var(--text-muted); }
+.lesson-meta dd { margin: 0; font-weight: 500; }
+.lesson-meta h2 { font: 600 .92rem/1.3 var(--font-sans); margin: 0 0 .35rem; color: var(--text-muted); }
+.lesson-meta ul { margin: 0; padding-left: 1.1rem; font-size: .95rem; line-height: 1.55; }
+.lesson-meta .actions { display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; }
+.skip-note { margin: -1rem 0 2rem; padding: .8rem 1rem; border-left: 3px solid var(--text-muted); background: var(--glass);
+  border-radius: var(--radius-md); font-size: .95rem; }
+.skip-note a, .skip-note button { color: var(--mint-text); background: none; border: 0; font: inherit; cursor: pointer; padding: 0; text-decoration: none; font-weight: 500; }
+
+/* code blocks */
+.code-wrap { position: relative; }
+.code-copy { position: absolute; top: .45rem; right: .45rem; height: 1.9rem; padding: 0 .55rem; font-size: .78rem; gap: .3rem;
+  color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-md);
+  cursor: pointer; display: inline-flex; align-items: center; }
+.code-copy:hover { color: var(--text); }
+.os-tabs { margin: 0 0 .9rem; }
+.os-tabs [role="tablist"] { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; }
+.os-tabs [role="tab"] { font: inherit; font-size: .85rem; color: var(--text-muted); background: none; border: 0;
+  border-bottom: 2px solid transparent; padding: .45rem .75rem; cursor: pointer; margin-bottom: -1px; }
+.os-tabs [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--mint); }
+
+/* exercise tick */
+.exercise-done { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--text-muted); margin: -.25rem 0 .75rem; cursor: pointer; }
+.exercise-done input { width: 1.05rem; height: 1.05rem; accent-color: var(--mint); }
+.exercise.is-done { border-color: color-mix(in oklab, var(--mint) 40%, transparent); }
+
+/* lesson end */
+.lesson-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem;
+  padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.lesson-end p { margin: 0; }
+.report-link { color: var(--text-muted); font-size: .9rem; }
+
+/* footer */
+.site-footer-v2 { border-top: 1px solid var(--line); margin-top: 2rem; }
+.site-footer-v2 .inner { max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; display: grid;
+  grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+.site-footer-v2 h2 { font: 600 .9rem/1 var(--font-sans); margin: 0 0 .8rem; color: var(--text); }
+.site-footer-v2 ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.site-footer-v2 a { color: var(--text-muted); text-decoration: none; font-size: .9rem; }
+.site-footer-v2 a:hover { color: var(--text); }
+.site-footer-v2 .brand p { color: var(--text-muted); font-size: .9rem; max-width: 36ch; margin: .6rem 0 0; }
+.site-footer-v2 .legal { max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem 4.5rem; color: var(--text-muted); font-size: .82rem;
+  border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+@media (max-width: 760px) { .site-footer-v2 .inner { grid-template-columns: 1fr 1fr; } .site-footer-v2 .brand { grid-column: 1 / -1; }
+  .lesson-meta { grid-template-columns: 1fr; } .lesson-meta .actions { align-items: flex-start; } }
+
+/* simple prose pages */
+.prose-page { max-width: 44rem; margin: 0 auto; padding: 2.5rem 0 3rem; line-height: 1.65; }
+.prose-page h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin: 0 0 1rem; }
+.prose-page .lede { font-size: 1.15rem; color: var(--text); }
+.prose-page h2 { font-size: 1.5rem; margin: 2.5rem 0 .6rem; }
+.prose-page p, .prose-page li { color: var(--text-muted); max-width: 68ch; }
+.prose-page ul { padding-left: 1.2rem; list-style: disc; display: grid; gap: .4rem; }
+.release { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2rem; }
+.release h2 { margin: 0; display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; }
+.release time { font: 400 .9rem var(--font-sans); color: var(--text-muted); }
+.release h3 { font-size: 1rem; margin: 1.2rem 0 .3rem; color: var(--text); }
+</style>
+</head><body data-page="home"><div hidden=""><!--$--><!--/$--></div><a href="#main" class="skip-link" data-testid="skip-to-content">Skip to content</a><header class="site-header"><p class="practice-badge" data-testid="practice-badge">Practice environment — not a real bank</p><div class="header-bar"><a class="wordmark" data-testid="nav-home" href="home.html"><svg class="pg-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h13l8 8v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 16.5l4.2 4.2L22.5 12" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Proving Ground</a><nav aria-label="Main" class="main-nav"><a data-testid="nav-learn" href="learn.html">Learn</a><a data-testid="nav-app" href="https://proving-ground-khaki.vercel.app/login">Kaha Bank</a><a data-testid="nav-playground" href="https://proving-ground-khaki.vercel.app/playground/dynamic">Playground</a></nav><div class="header-controls"><button type="button" aria-label="Switch to light theme" data-testid="theme-toggle" class="icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button></div></div></header><main id="main" class="site-main"><section class="hero" aria-labelledby="hero-title"><div class="hero-copy"><h1 id="hero-title">Turn the test cases you already write into Playwright tests.</h1><p class="hero-lede">A free course for manual QA testers. Every lesson starts from a test case you would write in Zephyr and ends with a Python test that passes in CI. You practise on Kaha Bank, a fake bank built to be tested.</p><div class="hero-actions"><a class="button-primary" data-testid="start-module-0" href="lesson.html">Start Module 0</a><a href="https://github.com/rvnparado/proving-ground" class="button-secondary" data-testid="github-link">View on GitHub</a></div></div><figure class="bridge"><figcaption class="bridge-caption"><span>Manual test case</span><span>Playwright, in Python</span></figcaption><ol class="bridge-steps"><li class="bridge-step" ><div class="bridge-manual"><span class="bridge-num" aria-hidden="true">1</span><div><p class="bridge-action">Open the login page</p><p class="bridge-expected">Expected: <!-- -->The login form is shown</p></div></div><pre class="bridge-code"><code>page.goto(&quot;/login&quot;)</code></pre></li><li class="bridge-step" ><div class="bridge-manual"><span class="bridge-num" aria-hidden="true">2</span><div><p class="bridge-action">Enter username alex.santos and the practice password</p><p class="bridge-expected">Expected: <!-- -->Both fields are filled in</p></div></div><pre class="bridge-code"><code>page.get_by_label(&quot;Username&quot;).fill(&quot;alex.santos&quot;)
+page.get_by_label(&quot;Password&quot;).fill(&quot;practice123&quot;)</code></pre></li><li class="bridge-step" ><div class="bridge-manual"><span class="bridge-num" aria-hidden="true">3</span><div><p class="bridge-action">Click Log in</p><p class="bridge-expected">Expected: <!-- -->The dashboard opens</p></div></div><pre class="bridge-code"><code>page.get_by_role(&quot;button&quot;, name=&quot;Log in&quot;).click()
+expect(page).to_have_url(re.compile(&quot;/dashboard&quot;))</code></pre></li></ol></figure></section><section class="course" aria-labelledby="course-title"><div class="course-intro"><h2 id="course-title">The course</h2><p>Four modules are ready, in order. Each one is a ticket you automate on Kaha Bank.</p></div><ol class="course-list" aria-label="Course modules"><li class="course-item"><span class="course-num" aria-hidden="true">0</span><div><h3><a data-testid="module-link-00" href="lesson.html">Module <!-- -->0<!-- -->: <!-- -->Setup and your first test</a></h3><p>Install Python and VS Code, run a test, record one with codegen, open a trace.</p><span class="pg-badge" data-module-badge="module-00" data-testid="module-status-00"></span></div></li><li class="course-item"><span class="course-num" aria-hidden="true">1</span><div><h3><a data-testid="module-link-01" href="https://proving-ground-khaki.vercel.app/learn/module-01">Module <!-- -->1<!-- -->: <!-- -->Locators and actions</a></h3><p>Find fields and buttons the way a user would, then type, click and choose.</p><span class="pg-badge" data-module-badge="module-01" data-testid="module-status-01"></span></div></li><li class="course-item"><span class="course-num" aria-hidden="true">2</span><div><h3><a data-testid="module-link-02" href="https://proving-ground-khaki.vercel.app/learn/module-02">Module <!-- -->2<!-- -->: <!-- -->Assertions</a></h3><p>Turn the Expected result column into checks the test makes for you.</p><span class="pg-badge" data-module-badge="module-02" data-testid="module-status-02"></span></div></li><li class="course-item"><span class="course-num" aria-hidden="true">3</span><div><h3><a data-testid="module-link-03" href="https://proving-ground-khaki.vercel.app/learn/module-03">Module <!-- -->3<!-- -->: <!-- -->Waits and dynamic content</a></h3><p>Handle spinners, slow data and late buttons without ever using sleep.</p><span class="pg-badge" data-module-badge="module-03" data-testid="module-status-03"></span></div></li></ol><p class="roadmap-line"><a href="learn.html#roadmap">See the 7 modules on the roadmap</a></p></section><!--$--><!--/$--></main>
+<footer class="site-footer-v2" data-testid="site-footer">
+  <div class="inner">
+    <div class="brand">
+      <a class="wordmark" href="home.html" style="color:var(--text);font-weight:600"><svg class="pg-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h13l8 8v13a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5z" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 16.5l4.2 4.2L22.5 12" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Proving Ground</a>
+      <p>A free Playwright course and practice site for manual QA testers.</p>
+    </div>
+    <nav aria-label="Learn"><h2>Learn</h2><ul>
+      <li><a href="learn.html">Modules</a></li><li><a href="learn.html#roadmap">Roadmap</a></li>
+      <li><a href="changelog.html">Changelog</a></li></ul></nav>
+    <nav aria-label="Project"><h2>Project</h2><ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground">GitHub</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground/issues/new/choose">Report a problem</a></li>
+      <li><a href="https://github.com/rvnparado/proving-ground/blob/main/LICENSE">MIT licence</a></li></ul></nav>
+  </div>
+  <div class="legal"><span>Kaha Bank is fictional: no real bank, money or personal data is involved.</span><span>v1.1.0</span></div>
+</footer>
+<div role="status" aria-live="polite" class="toast-region" data-testid="toast"></div>
+<div class="mock-strip" role="group" aria-label="Mockup">
+  Mockup
+  <a href="home.html" data-p="home">Home</a><a href="learn.html" data-p="learn">Learn</a>
+  <a href="lesson.html" data-p="lesson">Lesson</a><a href="about.html" data-p="about">About</a>
+  <a href="changelog.html" data-p="changelog">Changelog</a>
+  <span class="sep"></span>
+  <button type="button" data-v="fresh">First visit</button>
+  <button type="button" data-v="returning">Returning learner</button>
+</div>
+<script>
+const PAGE = document.body.dataset.page;
+document.querySelectorAll('.mock-strip a').forEach(a => { if (a.dataset.p === PAGE) a.setAttribute('aria-current', 'page'); });
+const KEY = 'pg_progress_mock';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const write = (p) => { localStorage.setItem(KEY, JSON.stringify(p)); render(); };
+const EX_COUNT = { 'module-00': 3, 'module-01': 4, 'module-02': 4, 'module-03': 5 };
+const ORDER = ['module-00', 'module-01', 'module-02', 'module-03'];
+function badge(slug, p) {
+  const m = p[slug]; if (!m) return ['', ''];
+  if (m.status === 'done') return ['done', 'Done'];
+  if (m.status === 'skipped') return ['skipped', 'Skipped'];
+  return ['started', `In progress · ${(m.exercises || []).length}/${EX_COUNT[slug]}`];
+}
+function render() {
+  const p = read();
+  document.querySelectorAll('[data-module-badge]').forEach(el => { const [s, t] = badge(el.dataset.moduleBadge, p); el.dataset.s = s; el.textContent = t; });
+  const cta = document.querySelector('[data-testid="start-module-0"]');
+  if (cta) {
+    const next = ORDER.find(s => !p[s] || (p[s].status !== 'done' && p[s].status !== 'skipped'));
+    if (!Object.keys(p).length) { cta.textContent = 'Start Module 0'; cta.href = 'lesson.html'; }
+    else if (next) { cta.textContent = 'Continue Module ' + Number(next.slice(-2)); cta.href = next === 'module-00' ? 'lesson.html' : 'lesson.html'; }
+    else { cta.textContent = 'Review the course'; cta.href = 'learn.html'; }
+  }
+  document.querySelectorAll('.mock-strip button').forEach(b => b.setAttribute('aria-pressed',
+    (b.dataset.v === 'fresh') === !Object.keys(p).length));
+  if (window.renderLesson) window.renderLesson(p);
+}
+document.querySelector('[data-v=fresh]').onclick = () => write({});
+document.querySelector('[data-v=returning]').onclick = () => write({ 'module-00': { status: 'done', exercises: [1, 2, 3] },
+  'module-01': { status: 'started', exercises: [1, 2] } });
+window.pgRead = read; window.pgWrite = write;
+render();
+</script>
+</body></html>

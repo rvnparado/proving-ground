@@ -9,13 +9,15 @@ pytestmark = pytest.mark.site
 def test_learn_index_lists_modules(page: Page):
     page.goto("/learn")
     expect(page.get_by_role("heading", level=1)).to_be_visible()
+    expect(page.get_by_role("heading", level=2, name="Modules")).to_be_visible()
     modules = page.get_by_role("list", name="Course modules").get_by_role("listitem")
-    expect(modules).to_have_count(11)
+    expect(modules).to_have_count(4)
     for i in range(4):
         expect(modules.nth(i).get_by_role("link")).to_have_attribute("href", f"/learn/module-0{i}")
-    for i in range(4, 11):
-        expect(modules.nth(i)).to_contain_text("Coming soon")
-        expect(modules.nth(i).get_by_role("link")).to_have_count(0)
+    roadmap = page.get_by_role("list", name="Roadmap").get_by_role("listitem")
+    expect(roadmap).to_have_count(7)
+    expect(roadmap.get_by_role("link")).to_have_count(0)
+    expect(roadmap.first).to_contain_text("Tricky UI")
 
 
 @pytest.mark.parametrize("n", [0, 1, 2, 3])

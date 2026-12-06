@@ -30,22 +30,10 @@ export default function Home() {
       <section className="course" aria-labelledby="course-title">
         <div className="course-intro">
           <h2 id="course-title">The course</h2>
-          <p>
-            Eleven modules, in order. Modules 0 to 3 are ready now; the rest are on the roadmap and open as
-            GitHub issues.
-          </p>
+          <p>Four modules are ready, in order. Each one is a ticket you automate on Kaha Bank.</p>
         </div>
-        <CourseList testId={TESTIDS.landing.moduleLink} />
+        <CourseList variant="home" testId={TESTIDS.landing.moduleLink} />
       </section>
-
-      <footer className="site-footer">
-        <p>
-          MIT licensed. Kaha Bank is fictional: no real bank, money or personal data is involved.{" "}
-          <a href={REPO_URL} data-testid={TESTIDS.landing.footerGithub}>
-            Source code on GitHub
-          </a>
-        </p>
-      </footer>
     </>
   );
 }

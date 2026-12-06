@@ -3,7 +3,9 @@ import type { Skin } from "@/niches/types";
 import { t } from "@/niches";
 import type { Theme } from "@/lib/prefs";
 import { TESTIDS } from "@/lib/testids";
+import { BankOnly } from "./BankOnly";
 import { LogoutButton } from "./LogoutButton";
+import { Mark } from "./Mark";
 import { NicheSwitcher } from "./NicheSwitcher";
 import { ResetButton } from "./ResetButton";
 import { ThemeToggle } from "./ThemeToggle";
@@ -22,7 +24,7 @@ export function Header({ skin, theme, userName }: { skin: Skin; theme: Theme; us
       </p>
       <div className="header-bar">
         <Link href="/" className="wordmark" data-testid={TESTIDS.shell.homeLink}>
-          <span className="wordmark-mark" aria-hidden />
+          <Mark />
           Proving Ground
         </Link>
         <nav aria-label="Main" className="main-nav">
@@ -40,8 +42,10 @@ export function Header({ skin, theme, userName }: { skin: Skin; theme: Theme; us
               {userName}
             </p>
           )}
-          <NicheSwitcher current={skin.id} />
-          <ResetButton />
+          <BankOnly>
+            <NicheSwitcher current={skin.id} />
+            <ResetButton />
+          </BankOnly>
           <ThemeToggle initial={theme} />
           {userName && <LogoutButton />}
         </div>

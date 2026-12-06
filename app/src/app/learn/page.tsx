@@ -24,7 +24,12 @@ export default function LearnPage() {
           New to all of this? <Link href="/learn/module-00" data-testid={TESTIDS.landing.startModule0}>Start with Module 0</Link>.
         </p>
       </header>
-      <CourseList testId={TESTIDS.learn.moduleLink} />
+      <section aria-labelledby="modules-title">
+        <h2 id="modules-title" className="learn-modules-title">
+          Modules
+        </h2>
+        <CourseList variant="learn" testId={TESTIDS.learn.moduleLink} />
+      </section>
     </div>
   );
 }
