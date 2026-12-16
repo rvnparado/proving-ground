@@ -4,10 +4,14 @@
  * "Try it here": write an exercise's test, run it against the practice page and watch it run.
  * Python runs in the browser (see lib/runner); the same test also runs locally with pytest.
  */
-import { Play, RotateCcw, SkipForward, Square } from "lucide-react";
+import { Check, Play, RotateCcw, SkipForward, Square } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { CodeEditor } from "@/components/learn/CodeEditor";
+import { Findings, type Finding } from "@/components/learn/Findings";
+import type { Check as ExerciseCheck } from "@/lib/curriculum";
+import { toggleExercise } from "@/lib/progress";
 import { getRunner, type RunResult, type Speed, type Stage, type StepEvent } from "@/lib/runner/client";
+import { plainPythonError } from "@/lib/runner/pythonErrors";
 import { saveCode, setSpeed, useSavedCode, useSpeed } from "@/lib/runner/saved";
 import { acquirePanelStage } from "@/lib/runner/stage";
 import { TESTIDS } from "@/lib/testids";
@@ -61,21 +65,45 @@ export function verdictOf(result: RunResult, testName?: string): { tone: "pass" 
   return { tone: "fail", title: `Failed: ${failed} of ${plural(result.tests.length, "test")}` };
 }
 
-export function syntaxInPlainWords(syntax: NonNullable<RunResult["syntax"]>): string {
-  return `${syntax.kind} on line ${syntax.line}: ${syntax.msg}.`;
+/** Submit's verdict: every test passed and nothing to fix, or "Not yet". */
+function submitVerdict(result: RunResult, findings: Finding[]): { tone: "pass" | "fail" | "stopped"; title: string } {
+  if (result.stopped) return { tone: "stopped", title: "Stopped" };
+  const testsPassed = result.tests.length > 0 && result.tests.every((t) => t.status === "passed");
+  const toFix = findings.filter((f) => f.severity === "must").length;
+  if (!result.syntax && !result.error && testsPassed && !toFix) return { tone: "pass", title: "Passed" };
+  return { tone: "fail", title: "Not yet" };
 }
 
-export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number; testName: string }) {
+export function ExerciseRunner({
+  slug,
+  n,
+  testName,
+  checks,
+  hasNext,
+}: {
+  slug: string;
+  n: number;
+  testName: string;
+  checks: ExerciseCheck[];
+  hasNext: boolean;
+}) {
   const starter = starterCode(testName);
   const saved = useSavedCode(slug, n);
   const [draft, setDraft] = useState<string | null>(null);
   const code = draft ?? saved ?? starter;
+  // The editor's latest text, set as it changes, so a click right after typing never runs older code.
+  const latest = useRef(code);
+  useEffect(() => {
+    latest.current = code; // reset, or saved code arriving after hydration
+  }, [code]);
   const speed = useSpeed();
   const busy = useRunnerBusy();
   const [phase, setPhase] = useState<Phase>("idle");
   const [steps, setSteps] = useState<StepEvent[]>([]);
   const [result, setResult] = useState<RunResult | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
+  const [mode, setMode] = useState<"run" | "submit">("run");
+  const [findings, setFindings] = useState<Finding[]>([]);
   const [waitingNext, setWaitingNext] = useState(false);
   const [inline, setInline] = useState(false);
   const inlineHost = useRef<HTMLDivElement>(null);
@@ -85,6 +113,7 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
 
   const onChange = useCallback(
     (value: string) => {
+      latest.current = value;
       setDraft(value);
       saveCode(slug, n, value === starter ? null : value);
     },
@@ -100,12 +129,15 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
     return null;
   }
 
-  async function run() {
+  async function run(kind: "run" | "submit" = "run") {
     const runner = getRunner();
     if (runner.busy) return;
+    const code = latest.current;
     setDraft(code); // keep the code on screen while the run borrows localStorage
+    setMode(kind);
     setSteps([]);
     setResult(null);
+    setFindings([]);
     setFailure(null);
     setPhase("loading");
     const stage = (await acquirePanelStage()) ?? (await inlineStage());
@@ -115,7 +147,7 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
       return;
     }
     try {
-      const outcome = await runner.run(code, "run", {
+      const outcome = await runner.run(code, kind, {
         stage,
         speed,
         highlight: true,
@@ -130,6 +162,11 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
         onLoading: (loading) => setPhase(loading ? "loading" : "running"),
         onWaitingForNext: setWaitingNext,
       });
+      if (kind === "submit" && !outcome.stopped && !outcome.syntax) {
+        const found = (await runner.check(code, { test: testName, checks })) as Finding[];
+        setFindings(found);
+        if (submitVerdict(outcome, found).tone === "pass") toggleExercise(slug, n, true);
+      }
       setResult(outcome);
     } catch (error) {
       setFailure(String((error as Error).message || error));
@@ -152,7 +189,8 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
     };
   }, []);
 
-  const verdict = result ? verdictOf(result, testName) : null;
+  const verdict = result ? (mode === "submit" ? submitVerdict(result, findings) : verdictOf(result, testName)) : null;
+  const ordered = [...findings].sort((a, b) => (a.severity === b.severity ? 0 : a.severity === "must" ? -1 : 1));
 
   return (
     <section className="runner" aria-labelledby={titleId} data-testid={T.runner(n)}>
@@ -174,16 +212,28 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
             <Square aria-hidden /> Stop
           </button>
         ) : (
-          <button
-            type="button"
-            className="runner-run"
-            onClick={run}
-            disabled={busy}
-            title={busy ? "Another test is running" : undefined}
-            data-testid={T.run(n)}
-          >
-            <Play aria-hidden /> Run
-          </button>
+          <>
+            <button
+              type="button"
+              className="runner-run"
+              onClick={() => run("run")}
+              disabled={busy}
+              title={busy ? "Another test is running" : "Run the test and watch it on the practice page"}
+              data-testid={T.run(n)}
+            >
+              <Play aria-hidden /> Run
+            </button>
+            <button
+              type="button"
+              className="runner-submit"
+              onClick={() => run("submit")}
+              disabled={busy}
+              title={busy ? "Another test is running" : "Run at full speed and check the answer"}
+              data-testid={T.submit(n)}
+            >
+              <Check aria-hidden /> Submit
+            </button>
+          </>
         )}
         {waitingNext && (
           <button
@@ -251,7 +301,7 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
           {failure && <pre className="runner-message">{failure}</pre>}
           {result?.syntax && (
             <div className="runner-finding">
-              <p>{syntaxInPlainWords(result.syntax)}</p>
+              <p>{plainPythonError(result.syntax)}</p>
               {result.syntax.text && <pre className="runner-message">{result.syntax.text}</pre>}
             </div>
           )}
@@ -271,6 +321,13 @@ export function ExerciseRunner({ slug, n, testName }: { slug: string; n: number;
                 <pre className="runner-message">{t.message}</pre>
               </div>
             ))}
+          {mode === "submit" && result && !result.stopped && <Findings n={n} findings={ordered} />}
+          {mode === "submit" && verdict?.tone === "pass" && (
+            <p className="runner-next-up">
+              Exercise {n} is ticked off.{" "}
+              {hasNext ? <a href={`#exercise-${n + 1}-title`}>Next: exercise {n + 1}</a> : <a href="#solution">Compare with the reference solution</a>}
+            </p>
+          )}
           {result?.tests.some((t) => t.output) && (
             <pre className="runner-output" aria-label="Printed output">
               {result.tests.map((t) => t.output).join("")}

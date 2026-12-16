@@ -9,6 +9,7 @@ const PY_FILES = [
   "_pg_strings.py",
   "pytest.py",
   "pg_runner.py",
+  "pg_checks.py",
   "playwright/__init__.py",
   "playwright/sync_api.py",
 ];

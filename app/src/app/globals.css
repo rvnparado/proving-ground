@@ -2168,3 +2168,57 @@ code {
 .runner-check .run-stage--inline {
   margin: 0.75rem 0;
 }
+
+/* Submit (v1.2): verdict, then what to fix and tips, each with why and a hint button. */
+.runner-actions .runner-submit {
+  color: var(--mint);
+  border-color: color-mix(in oklab, var(--mint) 60%, transparent);
+}
+.runner-findings {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.runner-finding-card {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--coral);
+  border-radius: var(--radius-md);
+}
+.runner-finding-card[data-severity="tip"] {
+  border-left-color: var(--sky, var(--mint));
+}
+.runner-finding-card p {
+  margin: 0.2rem 0 0;
+}
+.runner-finding-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.runner-why {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.runner-open-hint {
+  margin-top: 0.45rem;
+  padding: 0.25rem 0.6rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.runner-open-hint:hover,
+.runner-open-hint:focus-visible {
+  border-color: var(--mint);
+}
+.runner-next-up {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}

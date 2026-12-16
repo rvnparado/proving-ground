@@ -87,6 +87,76 @@ function parseHints(dir, text) {
   });
 }
 
+/**
+ * checks.md → the browser runner's Submit checks, per exercise. One check per line:
+ * "- <must|tip> <kind> <arguments> | <what to fix> | <why it matters> | <nudge|tool|almost>".
+ * Arguments are words or "quoted strings" (JSON) or numbers; method alternatives use "/".
+ */
+const CHECK_KINDS = {
+  "uses-text": [1, 9],
+  calls: [1, 2],
+  asserts: [1, 1],
+  "asserts-text": [1, 9],
+  "asserts-count": [1, 1],
+  "asserts-not-text": [1, 1],
+  within: [2, 2],
+  forbids: [1, 1],
+  "uses-attr": [1, 1],
+};
+const CHECK_TIERS = ["nudge", "tool", "almost"];
+
+function parseCheckArgs(text) {
+  const args = [];
+  const pattern = /\s*("(?:[^"\\]|\\.)*"|[^\s]+)/g;
+  for (let m = pattern.exec(text); m; m = pattern.exec(text)) {
+    const token = m[1];
+    if (token.startsWith('"')) args.push(JSON.parse(token));
+    else if (/^-?\d+$/.test(token)) args.push(Number(token));
+    else args.push(token);
+  }
+  return args;
+}
+
+function parseChecks(dir, text, exerciseCount) {
+  const byExercise = {};
+  if (!text) return byExercise;
+  const blocks = text.split(/^## /m).slice(1);
+  for (const block of blocks) {
+    const [heading, ...lines] = block.split("\n");
+    const m = heading.match(/^Exercise (\d+)\s*$/);
+    if (!m) {
+      problems.push(`${dir}/checks.md: heading must be "## Exercise N", got "## ${heading}"`);
+      continue;
+    }
+    const n = Number(m[1]);
+    if (n < 1 || n > exerciseCount) problems.push(`${dir}/checks.md: there is no exercise ${n}`);
+    const checks = [];
+    for (const line of lines.filter((l) => l.startsWith("- "))) {
+      const where = `${dir}/checks.md exercise ${n}: "${line.slice(0, 60)}"`;
+      const fields = line.slice(2).split(" | ");
+      if (fields.length !== 4) {
+        problems.push(`${where}: needs 4 fields separated by " | "`);
+        continue;
+      }
+      const [head, message, why, tier] = fields.map((f) => f.trim());
+      const [severity, kind, ...rest] = head.split(/\s+/);
+      const args = parseCheckArgs(head.slice(head.indexOf(kind) + kind.length));
+      if (!["must", "tip"].includes(severity)) problems.push(`${where}: severity must be "must" or "tip"`);
+      if (!(kind in CHECK_KINDS)) problems.push(`${where}: unknown check kind "${kind}"`);
+      else {
+        const [min, max] = CHECK_KINDS[kind];
+        if (args.length < min || args.length > max) problems.push(`${where}: ${kind} takes ${min}–${max} argument(s)`);
+      }
+      if (!CHECK_TIERS.includes(tier)) problems.push(`${where}: unknown hint tier "${tier}"`);
+      if (!message || !why) problems.push(`${where}: needs a message and a reason`);
+      void rest;
+      checks.push({ severity, kind, args, message, why, tier });
+    }
+    byExercise[n] = checks;
+  }
+  return byExercise;
+}
+
 const modules = {};
 const dirs = existsSync(SOURCE)
   ? readdirSync(SOURCE, { withFileTypes: true })
@@ -107,6 +177,11 @@ for (const dir of dirs) {
     testCase: read(dir, "test-case.md"),
     exercises: parseHints(dir, read(dir, "hints.md")),
   };
+  const checksPath = join(SOURCE, dir, "checks.md");
+  const checks = existsSync(checksPath)
+    ? parseChecks(dir, readFileSync(checksPath, "utf8").replace(/\r\n/g, "\n"), modules[slug].exercises.length)
+    : {};
+  for (const exercise of modules[slug].exercises) exercise.checks = checks[exercise.n] ?? [];
 }
 
 if (problems.length) {
