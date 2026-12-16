@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party code copied in at build time by scripts/build-runtime.mjs:
+    "public/pyodide/**",
+    "public/runner/injected.js",
   ]),
 ]);
 
