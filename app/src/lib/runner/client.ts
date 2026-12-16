@@ -141,6 +141,29 @@ class RunnerClient {
 
   private finishStopped: (() => void) | null = null;
 
+  /** Submit's checks: the worker reads the code (Python's ast) against the exercise's rules. */
+  async check(code: string, exercise: { test: string; checks: unknown[] }): Promise<unknown[]> {
+    await this.ensureWorker();
+    const worker = this.worker!;
+    const id = ++this.runId;
+    const raw = await new Promise<string>((resolve, reject) => {
+      const onMessage = (event: MessageEvent) => {
+        const message = event.data;
+        if (message.id !== id) return;
+        if (message.type === "checked") {
+          worker.removeEventListener("message", onMessage);
+          resolve(message.result);
+        } else if (message.type === "failed") {
+          worker.removeEventListener("message", onMessage);
+          reject(new Error(message.message));
+        }
+      };
+      worker.addEventListener("message", onMessage);
+      worker.postMessage({ type: "check", id, code, exercise });
+    });
+    return JSON.parse(raw) as unknown[];
+  }
+
   async run(code: string, mode: "run" | "submit", options: RunOptions): Promise<RunResult> {
     if (this.busy) throw new Error("Another test is running");
     if (!runnerAvailable()) {

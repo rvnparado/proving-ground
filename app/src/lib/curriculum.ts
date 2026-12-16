@@ -7,10 +7,21 @@ import { MODULES, type ModuleMeta, REPO_URL } from "./modules";
 
 export type Segment = { type: "md"; text: string } | { type: "ticket" } | { type: "testCase" } | { type: "exercises" };
 
+/** A Submit check from curriculum/module-NN/checks.md (see scripts/build-curriculum.mjs). */
+export interface Check {
+  severity: "must" | "tip";
+  kind: string;
+  args: (string | number)[];
+  message: string;
+  why: string;
+  tier: "nudge" | "tool" | "almost";
+}
+
 export interface Exercise {
   n: number;
   /** The test function the task asks for; the browser runner's starter code uses it. */
   test: string;
+  checks: Check[];
   title: string;
   task: string;
   nudge: string;

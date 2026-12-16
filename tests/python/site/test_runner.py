@@ -1,6 +1,9 @@
 """The in-browser exercise runner (v1.2): Python in the page, Playwright's own engine in the practice frame."""
 
+import ast
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -101,8 +104,8 @@ def test_unsupported_call_is_named(page: Page):
 def test_python_error_shows_line(page: Page):
     page.goto("/learn/module-01")
     run(page, "def test_login_success(page):\npage.goto('/login')\n")
-    expect(result(page)).to_contain_text("Python could not read line 2", timeout=LOAD)
-    expect(result(page)).to_contain_text("IndentationError")
+    expect(result(page)).to_contain_text("Line 2: Python expected this line to be indented", timeout=LOAD)
+    expect(result(page)).to_contain_text("belongs to line 1")
 
 
 def test_run_preserves_learner_state(page: Page):
@@ -205,3 +208,95 @@ def test_page_is_cross_origin_isolated(page: Page):
     assert page.request.get("/runner/injected.js").ok
     wasm = page.request.get("/pyodide/pyodide.asm.wasm")
     assert wasm.ok and wasm.headers["content-type"] == "application/wasm"
+
+
+# --- Submit: run at full speed, then built-in checks (v1.2)
+
+SAMPLES = Path(__file__).resolve().parent / "runner_samples"
+
+
+def exercise_source(source: str, test_name: str) -> str:
+    """The reference file with only one exercise's test kept (helpers and imports stay)."""
+    tree = ast.parse(source)
+    keep = [
+        ast.get_source_segment(source, node)
+        for node in tree.body
+        if not (isinstance(node, ast.FunctionDef) and node.name.startswith("test") and node.name != test_name)
+    ]
+    return "\n\n\n".join(keep) + "\n"
+
+
+def submit(page: Page, code: str, n: int):
+    write_code(page, n, code)
+    page.get_by_test_id(f"exercise-submit-{n}").click()
+
+
+REFERENCE_EXERCISES = {
+    "module-00": ["test_home_page_title", "test_start_module_0", "test_learn_link_shows_badge"],
+    "module-01": ["test_login_success", "test_locked_user_is_rejected", "test_signup_success", "test_login_on_fintech_skin"],
+    "module-02": ["test_total_balance", "test_eight_transactions", "test_metro_power_bill_is_pending", "test_credit_card_active"],
+    "module-03": [
+        "test_slow_user_dashboard",
+        "test_load_data",
+        "test_notification_appears_and_disappears",
+        "test_submit_becomes_enabled",
+        "test_wait_for_items_response",
+    ],
+}
+
+
+@pytest.mark.parametrize("slug", list(REFERENCE_EXERCISES))
+def test_submit_reference_per_exercise(page: Page, slug: str):
+    source = (SOLUTIONS / f"test_{slug.replace('-', '')}.py").read_text(encoding="utf8")
+    page.goto(f"/learn/{slug}")
+    for n, name in enumerate(REFERENCE_EXERCISES[slug], start=1):
+        submit(page, exercise_source(source, name), n)
+        expect(result(page, n)).to_contain_text("Passed", timeout=LOAD + 30_000)
+        expect(page.get_by_test_id(f"exercise-done-{n}")).to_be_checked()
+
+
+@pytest.mark.parametrize("sample", sorted(p.name for p in SAMPLES.glob("m*.py")))
+def test_submit_wrong_samples(page: Page, sample: str):
+    text = (SAMPLES / sample).read_text(encoding="utf8")
+    slug, n = re.search(r"# exercise: (module-\d\d)/(\d)", text).groups()
+    expected = re.search(r"# expect: (.+)", text).group(1).strip()
+    page.goto(f"/learn/{slug}")
+    submit(page, text, int(n))
+    box = result(page, int(n))
+    expect(box).to_contain_text("Not yet", timeout=LOAD + 30_000)
+    expect(box).to_contain_text(expected)
+    expect(page.get_by_test_id(f"exercise-done-{n}")).not_to_be_checked()
+
+
+def test_submit_syntax_error_in_plain_words(page: Page):
+    page.goto("/learn/module-01")
+    submit(page, PASSING.replace('    page.goto("/login")', 'page.goto("/login")'), 1)
+    box = result(page, 1)
+    expect(box).to_contain_text("Not yet", timeout=LOAD)
+    expect(box).to_contain_text("Line 6")
+    expect(box).to_contain_text("indented")
+
+
+def test_open_hint_button_opens_tier(page: Page):
+    page.goto("/learn/module-01")
+    submit(page, (SAMPLES / "m01_e1_css_and_no_header_check.py").read_text(encoding="utf8"), 1)
+    box = result(page, 1)
+    expect(box).to_contain_text("Not yet", timeout=LOAD)
+    box.get_by_role("button", name="Open the Tool hint").first.click()
+    expect(page.get_by_test_id("hint-1-tool-body")).to_be_visible()
+
+
+def test_checks_md_is_validated(tmp_path: Path):
+    app = Path(__file__).resolve().parents[3] / "app"
+    curriculum = tmp_path / "curriculum"
+    shutil.copytree(app.parent / "curriculum", curriculum)
+    (curriculum / "module-01-locators" / "checks.md").write_text(
+        "## Exercise 1\n- must teleports \"x\" | Fix it. | Because. | tool\n", encoding="utf8"
+    )
+    work = tmp_path / "app"
+    (work / "scripts").mkdir(parents=True)
+    shutil.copy(app / "scripts" / "build-curriculum.mjs", work / "scripts")
+    shutil.copy(app.parent / "CHANGELOG.md", tmp_path / "CHANGELOG.md")
+    done = subprocess.run(["node", str(work / "scripts" / "build-curriculum.mjs")], capture_output=True, text=True)
+    assert done.returncode == 1
+    assert 'unknown check kind "teleports"' in done.stderr

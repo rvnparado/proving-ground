@@ -74,10 +74,16 @@ function YourTurn({ lesson }: { lesson: Lesson }) {
               almost: <Markdown text={ex.almost} />,
             }}
           />
-          <ExerciseRunner slug={lesson.slug} n={ex.n} testName={ex.test} />
+          <ExerciseRunner
+            slug={lesson.slug}
+            n={ex.n}
+            testName={ex.test}
+            checks={ex.checks}
+            hasNext={ex.n < lesson.exercises.length}
+          />
         </section>
       ))}
-      <div className="solution-row">
+      <div className="solution-row" id="solution">
         <p>
           Reference solution: <code>tests/python/solutions/test_{lesson.slug.replace("-", "")}.py</code>
         </p>

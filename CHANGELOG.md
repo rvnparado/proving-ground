@@ -2,6 +2,16 @@
 
 What changed, newest first.
 
+## 1.2.0 · 2026-12-17
+
+### Added
+- **Try it here** under every exercise: write the test in the browser and press **Run** to watch it drive the practice page, with each target highlighted. Choose Normal, Slow or Step speed, and Stop at any time.
+- **Submit** runs the test at full speed and checks the answer: "Passed" ticks the exercise off; "Not yet" lists what to fix, why it matters, and which hint to open.
+- Python errors explained in plain words, with the line number.
+
+### Changed
+- Each module on **Learn** is now one clickable card, with Start, Continue or Review.
+
 ## 1.1.0 · 2026-12-07
 
 ### Added

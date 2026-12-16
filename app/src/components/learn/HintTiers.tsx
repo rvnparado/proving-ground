@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TESTIDS } from "@/lib/testids";
 
 const TIERS = [
@@ -19,13 +19,30 @@ export function HintTiers({ n, hints }: { n: number; hints: Record<TierKey, Reac
   const [unlocked, setUnlocked] = useState(0); // how many tiers have been opened so far
   const [open, setOpen] = useState<Record<TierKey, boolean>>({ nudge: false, tool: false, almost: false });
 
+  const root = useRef<HTMLDivElement>(null);
+
+  // Submit's "Open the Tool hint" opens a tier here, unlocking the ones before it.
+  useEffect(() => {
+    function onOpen(event: Event) {
+      const { n: target, tier } = (event as CustomEvent<{ n: number; tier: TierKey }>).detail;
+      if (target !== n) return;
+      const index = TIERS.findIndex((t) => t.key === tier);
+      if (index === -1) return;
+      setOpen((o) => ({ ...o, [tier]: true }));
+      setUnlocked((u) => Math.max(u, index + 1));
+      requestAnimationFrame(() => root.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    }
+    window.addEventListener("pg-open-hint", onOpen);
+    return () => window.removeEventListener("pg-open-hint", onOpen);
+  }, [n]);
+
   function toggle(index: number, key: TierKey) {
     setOpen((o) => ({ ...o, [key]: !o[key] }));
     setUnlocked((u) => Math.max(u, index + 1));
   }
 
   return (
-    <div className="hints">
+    <div className="hints" ref={root}>
       <div className="hint-buttons" role="group" aria-label={`Hints for exercise ${n}`}>
         {TIERS.map((tier, i) => (
           <button

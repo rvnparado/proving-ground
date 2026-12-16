@@ -147,6 +147,14 @@ pytest tests/python/attempts/test_module00.py --headed
 faster. A green `1 passed` means it worked. If it fails, pytest prints the step that failed and what it found
 instead.
 
+### Or try it right here first
+
+Every exercise also has a **Try it here** box. Write the test in it, press **Run** to watch it drive the
+practice page beside the lesson, and press **Submit** to have it checked: you get "Passed", or what to fix,
+why, and which hint to open. Python runs inside your browser, so this works before you have installed anything.
+It is practice, not a replacement: at work, tests live in files and run with pytest, so do each exercise
+locally too.
+
 ### Let Playwright write a test for you: codegen
 
 **Codegen** (code generator) is a recorder. It opens a browser, you click around, and it writes the Python for

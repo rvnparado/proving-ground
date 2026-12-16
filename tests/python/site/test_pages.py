@@ -1,4 +1,6 @@
+import json
 import re
+from pathlib import Path
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -21,7 +23,8 @@ def test_footer_links_and_version(page: Page):
     footer = page.get_by_role("contentinfo")
     for name, href in FOOTER_LINKS.items():
         expect(footer.get_by_role("link", name=name, exact=True)).to_have_attribute("href", href)
-    expect(footer).to_contain_text("v1.1.0")
+    version = json.loads((Path(__file__).resolve().parents[3] / "app" / "package.json").read_text(encoding="utf8"))["version"]
+    expect(footer).to_contain_text(f"v{version}")
 
 
 def test_footer_on_lesson_pages(page: Page):
