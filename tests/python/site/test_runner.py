@@ -144,10 +144,15 @@ def test_step_mode_waits_highlights_and_uses_playwright_size(page: Page):
     assert frame.evaluate("f => [f.clientWidth, f.clientHeight]") == [1280, 720]
     # The highlight is drawn in the lesson page, not inside the practice page.
     assert frame.evaluate("f => f.contentDocument.querySelectorAll('[data-testid=run-highlight]').length") == 0
-    while next_step.is_visible():
+    # Keep pressing Next step until the result says Passed. Each step can take a while on a slow
+    # connection, so wait for whichever shows up next instead of a fixed pause.
+    passed = result(page).get_by_role("heading", name=re.compile("^Passed"))
+    for _ in range(12):
+        expect(next_step.or_(passed)).to_be_visible(timeout=15_000)
+        if passed.is_visible():
+            break
         next_step.click()
-        page.wait_for_timeout(150)
-    expect(result(page)).to_contain_text("Passed", timeout=15_000)
+    expect(passed).to_be_visible()
 
 
 def test_speed_choice_persists(page: Page):
