@@ -174,3 +174,39 @@ def test_report_link(page: Page):
     link = page.get_by_role("link", name="Report a problem with this lesson")
     expect(link).to_have_attribute("href", re.compile(r"/issues/new\?template=lesson\.md&title=%5BModule%201%5D"))
     expect(link).to_have_attribute("target", "_blank")
+
+
+# --- Module cards (v1.2): the whole card is one link, and it looks clickable.
+
+
+def test_module_cards_are_single_links(page: Page):
+    page.goto("/learn")
+    card = page.get_by_role("link", name="Module 1: Locators and actions", exact=True)
+    expect(card).to_have_count(1)
+    expect(card).to_have_attribute("data-testid", "learn-module-link-01")
+    expect(card).to_have_attribute("href", "/learn/module-01")
+    expect(card).to_contain_text("Find fields and buttons")
+    expect(card.get_by_test_id("module-cue-01")).to_have_text("Start")
+
+
+def test_module_card_hover_changes_border(page: Page):
+    page.goto("/learn")
+    card = page.get_by_test_id("learn-module-link-01")
+    before = card.evaluate("el => getComputedStyle(el).borderTopColor")
+    card.hover()
+    expect(card).not_to_have_css("border-top-color", before)
+
+
+def test_module_cue_follows_progress(page: Page):
+    page.goto("/learn")
+    page.evaluate(
+        """localStorage.setItem('pg_progress', JSON.stringify({
+            'module-00': {status: 'done', exercises: []},
+            'module-01': {status: 'started', exercises: [1]},
+            'module-02': {status: 'skipped', exercises: []}}))"""
+    )
+    page.reload()
+    expect(page.get_by_test_id("module-cue-00")).to_have_text("Review")
+    expect(page.get_by_test_id("module-cue-01")).to_have_text("Continue")
+    expect(page.get_by_test_id("module-cue-02")).to_have_text("Open")
+    expect(page.get_by_test_id("module-cue-03")).to_have_text("Start")

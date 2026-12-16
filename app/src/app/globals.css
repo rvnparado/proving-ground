@@ -471,13 +471,36 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem 2rem;
+  gap: 1rem;
 }
 .course-item {
   display: flex;
+}
+/* The whole card is one link: a surface that answers hover and focus, with a cue that says what opens. */
+.module-card {
+  display: flex;
+  flex: 1;
   gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
+  padding: 1.15rem 1.25rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+.module-card:hover,
+.module-card:focus-visible {
+  border-color: var(--mint);
+  background: color-mix(in oklab, var(--mint) 6%, var(--glass));
+  transform: translateY(-2px);
+}
+.module-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 .course-num {
   flex: none;
@@ -488,22 +511,51 @@
   line-height: 1;
   color: var(--mint-text);
 }
-.course-item h3 {
+.module-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.module-card h3 {
   margin: 0 0 0.3rem;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
-.course-item h3 a {
-  text-decoration: none;
-}
-.course-item h3 a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.course-item p {
+.module-card p {
   margin: 0;
   font-size: 0.9rem;
   color: var(--text-muted);
+}
+.module-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  min-height: 1.5rem;
+}
+.module-card-foot .module-status {
+  margin: 0;
+}
+.module-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mint-text);
+}
+.module-cue-arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.15s ease;
+}
+.module-card:hover .module-cue-arrow,
+.module-card:focus-visible .module-cue-arrow {
+  transform: translateX(3px);
 }
 .roadmap-line {
   margin: 1.5rem 0 0;

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ModuleStatus } from "@/components/learn/Progress";
+import { ModuleCue, ModuleStatus } from "@/components/learn/Progress";
 import { getLesson } from "@/lib/curriculum";
 import { MODULES } from "@/lib/modules";
 import { TESTIDS } from "@/lib/testids";
@@ -17,18 +17,27 @@ export function CourseList({ variant, testId }: { variant: "home" | "learn"; tes
       <ol className="course-list" aria-label="Course modules">
         {LIVE.map((m) => (
           <li key={m.slug} className="course-item">
-            <span className="course-num" aria-hidden>
-              {m.n}
-            </span>
-            <div>
-              <h3>
-                <Link href={`/learn/${m.slug}`} data-testid={testId(m.n)}>
+            <Link
+              href={`/learn/${m.slug}`}
+              className="module-card"
+              aria-labelledby={`${variant}-module-${m.n}-title`}
+              aria-describedby={`${variant}-module-${m.n}-summary`}
+              data-testid={testId(m.n)}
+            >
+              <span className="course-num" aria-hidden>
+                {m.n}
+              </span>
+              <span className="module-card-body">
+                <h3 id={`${variant}-module-${m.n}-title`}>
                   Module {m.n}: {m.title}
-                </Link>
-              </h3>
-              <p>{m.summary}</p>
-              <ModuleStatus slug={m.slug} n={m.n} total={getLesson(m.slug)?.lesson.exercises.length ?? 0} />
-            </div>
+                </h3>
+                <p id={`${variant}-module-${m.n}-summary`}>{m.summary}</p>
+                <span className="module-card-foot">
+                  <ModuleStatus slug={m.slug} n={m.n} total={getLesson(m.slug)?.lesson.exercises.length ?? 0} />
+                  <ModuleCue slug={m.slug} n={m.n} />
+                </span>
+              </span>
+            </Link>
           </li>
         ))}
       </ol>

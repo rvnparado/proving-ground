@@ -49,6 +49,7 @@ export const TESTIDS = {
     moduleReset: "module-reset",
     moduleDone: "module-done",
     moduleStatus: (n: number) => `module-status-${String(n).padStart(2, "0")}`,
+    moduleCue: (n: number) => `module-cue-${String(n).padStart(2, "0")}`,
   },
   playground: {
     loadData: "playground-load-data",
