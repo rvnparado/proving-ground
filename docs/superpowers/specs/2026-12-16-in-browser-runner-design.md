@@ -136,6 +136,23 @@ acts on the panel's `iframe` document (same site, so it has full access).
   - While a test runs, the frame renders at Playwright's default 1280×720 and is scaled down to fit the panel.
     Pages lay out exactly as they do in CI, with no different breakpoints.
   - When no test is running, the panel goes back to its normal responsive size.
+- **Watching it run (added 2026-12-16 at Rod's request).** A login test takes about a second, which is too
+  fast to follow, so Run shows its work:
+  - **Highlight:** before each action and each `expect`, the element it found gets a mint outline and a small
+    tag naming the locator, e.g. `get_by_label("Username")`.
+    - The outline is drawn in the lesson page, over the frame, never inside the practice page. So it can't
+      change what a locator finds, what is visible, or what a click hits.
+    - A failed `expect` outlines in coral, on the element it checked, when there is exactly one.
+  - **Speed toggle** next to Run, a three-way choice:
+    - **Normal:** no pause.
+    - **Slow (default):** 500 ms pause with the highlight shown before each step. The same idea as Playwright's
+      `slow_mo`.
+    - **Step:** waits before each step until the learner presses **Next step**. The test can't time out while
+      it is paused.
+  - The choice is remembered (`localStorage` `pg_run_speed`).
+  - **Submit always runs at Normal speed, without highlights.** It's for checking, not watching.
+  - **The pause never changes a result.** Timeouts count only the time spent waiting for the page, not the
+    pause. So a test passes or fails the same way at every speed.
 
 ### 4. Submit and feedback
 Submit = Run + checks. Checks run in Python using its own `ast` module, which reads code structure rather than
@@ -234,6 +251,10 @@ example, the test passed but asserts nothing about the header name AC1 requires.
   - After a run, the learner's `pg_motion`, `pg_niche`, `pg_now` and `localStorage` progress are what they were
     before it.
   - The frame renders at 1280×720 while a test runs.
+  - **Slow and Step:** the highlight appears over the right element with the locator tag. Step waits for
+    **Next step**. Slow, Step and Normal give the same verdict on the same code.
+  - The highlight is never inside the practice page's DOM: the page's element count is the same before and
+    during a run.
   - An unsupported call gives a clear message.
   - The run logs the learner out (with the note shown).
   - Code persists after a reload; Reset code restores the starter.
