@@ -42,3 +42,8 @@ next-env.d.ts
 
 # compiled curriculum (scripts/build-curriculum.mjs)
 /src/generated/
+
+# In-browser runner assets, rebuilt by scripts/build-runtime.mjs
+/public/pyodide/
+/public/runner/injected.js
+/public/runner/versions.json

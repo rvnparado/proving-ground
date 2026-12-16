@@ -9,6 +9,8 @@ export type Segment = { type: "md"; text: string } | { type: "ticket" } | { type
 
 export interface Exercise {
   n: number;
+  /** The test function the task asks for; the browser runner's starter code uses it. */
+  test: string;
   title: string;
   task: string;
   nudge: string;
