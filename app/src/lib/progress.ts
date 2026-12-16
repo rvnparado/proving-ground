@@ -5,6 +5,7 @@
  * The server never renders progress; the browser fills it in after load.
  */
 import { useSyncExternalStore } from "react";
+import { isRunning } from "@/lib/runner/busy";
 
 export type Status = "started" | "done" | "skipped";
 export interface ModuleProgress {
@@ -26,6 +27,8 @@ function isProgress(value: unknown): value is Progress {
 
 /** Same raw string → same object, so React sees a stable snapshot. */
 function snapshot(): Progress {
+  // A test run clears and restores storage; keep showing the learner's own progress meanwhile.
+  if (isRunning()) return cached;
   let raw: string | null = null;
   try {
     raw = localStorage.getItem(KEY);

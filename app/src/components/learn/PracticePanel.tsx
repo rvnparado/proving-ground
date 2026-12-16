@@ -6,8 +6,9 @@
  * real practice page, header and badge included, so learners see what their test sees.
  */
 import { ExternalLink, PanelRightClose, PanelRightOpen } from "lucide-react";
-import { createContext, useContext, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { COOKIE } from "@/lib/prefs";
+import { registerPanelOpener, registerPanelStage } from "@/lib/runner/stage";
 import { TESTIDS } from "@/lib/testids";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -53,6 +54,13 @@ export function PracticeLayout({
     setOpenState(next);
   }
 
+  // The exercise runner opens a hidden panel to run a test in it.
+  useEffect(() => {
+    if (framed) return;
+    registerPanelOpener(() => setOpen(true));
+    return () => registerPanelOpener(null);
+  });
+
   const showPanel = open && !framed;
   return (
     <PanelContext.Provider value={{ open, framed, firstPage: pages[0], setOpen }}>
@@ -66,8 +74,15 @@ export function PracticeLayout({
 
 function PracticeAside({ pages, onHide }: { pages: string[]; onHide: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(pages[0]);
   const [shown, setShown] = useState(pages[0]);
+
+  // The exercise runner drives this frame and draws its highlight over it.
+  useEffect(() => {
+    if (frame.current && stage.current) registerPanelStage({ frame: frame.current, host: stage.current });
+    return () => registerPanelStage(null);
+  }, [selected]);
 
   // Keep the title honest after the learner clicks around inside the frame.
   function onLoad() {
@@ -126,16 +141,18 @@ function PracticeAside({ pages, onHide }: { pages: string[]; onHide: () => void 
           <PanelRightClose aria-hidden />
         </button>
       </div>
-      <iframe
-        ref={frame}
-        key={selected}
-        src={selected}
-        onLoad={onLoad}
-        title={`Practice page: ${shown.split("?")[0]}`}
-        loading="lazy"
-        className="practice-frame"
-        data-testid={TESTIDS.learn.practiceFrame}
-      />
+      <div className="run-stage" ref={stage}>
+        <iframe
+          ref={frame}
+          key={selected}
+          src={selected}
+          onLoad={onLoad}
+          title={`Practice page: ${shown.split("?")[0]}`}
+          loading="lazy"
+          className="practice-frame"
+          data-testid={TESTIDS.learn.practiceFrame}
+        />
+      </div>
     </aside>
   );
 }

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { HintTiers } from "@/components/learn/HintTiers";
 import { Markdown } from "@/components/learn/Markdown";
 import { PracticeLayout, PracticeTopline } from "@/components/learn/PracticePanel";
+import { ExerciseRunner } from "@/components/learn/ExerciseRunner";
 import { ExerciseDone, MarkStarted, ModuleDone, ModuleSkip } from "@/components/learn/Progress";
 import { ShowSolution } from "@/components/learn/ShowSolution";
 import { getLesson, solutionUrl, type Lesson } from "@/lib/curriculum";
@@ -73,6 +74,7 @@ function YourTurn({ lesson }: { lesson: Lesson }) {
               almost: <Markdown text={ex.almost} />,
             }}
           />
+          <ExerciseRunner slug={lesson.slug} n={ex.n} testName={ex.test} />
         </section>
       ))}
       <div className="solution-row">

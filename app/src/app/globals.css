@@ -1874,3 +1874,297 @@ code {
     justify-self: start;
   }
 }
+
+/* Exercise runner (v1.2): write, run and watch an exercise's test in the browser */
+.runner {
+  margin: 1.25rem 0 0.5rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.runner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+}
+.runner-head h4 {
+  margin: 0;
+  font: 600 0.95rem/1.3 var(--font-sans);
+}
+.runner-head p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.code-editor .cm-editor {
+  min-height: 9rem;
+  max-height: 28rem;
+}
+.code-editor .cm-editor.cm-focused {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+.runner-keys {
+  margin: 0;
+  padding: 0.35rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--line);
+}
+.runner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.runner-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.runner-actions button svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.runner-actions button:hover:not(:disabled) {
+  border-color: var(--mint);
+}
+.runner-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.runner-actions .runner-run,
+.runner-actions .runner-next {
+  color: var(--on-mint);
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.runner-actions .runner-stop {
+  color: var(--coral);
+  border-color: color-mix(in oklab, var(--coral) 55%, transparent);
+}
+.runner-actions .runner-reset {
+  font-weight: 500;
+  color: var(--text-muted);
+  border-color: transparent;
+}
+.runner-speed {
+  display: inline-flex;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.runner-speed label {
+  position: relative;
+  display: inline-flex;
+}
+.runner-speed input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.runner-speed span {
+  padding: 0.3rem 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  border-radius: calc(var(--radius-md) - 2px);
+}
+.runner-speed input:checked + span {
+  color: var(--text);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.runner-speed input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.runner-spacer {
+  flex: 1;
+}
+.runner-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.runner-result {
+  padding: 0.9rem 1rem 1rem;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--line);
+}
+.runner-result h5 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.6rem;
+  font: 600 1rem/1.3 var(--font-sans);
+}
+.runner-dot {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.runner-result[data-tone="pass"] {
+  background: color-mix(in oklab, var(--mint) 7%, transparent);
+}
+.runner-result[data-tone="pass"] .runner-dot {
+  background: var(--mint);
+}
+.runner-result[data-tone="fail"] {
+  background: color-mix(in oklab, var(--amber) 6%, transparent);
+}
+.runner-result[data-tone="stopped"] .runner-dot {
+  background: var(--text-muted);
+}
+.runner-result[data-tone="running"] .runner-dot {
+  animation: runner-pulse 1s infinite;
+}
+@keyframes runner-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.runner-steps {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  list-style: none;
+}
+.runner-steps li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr auto;
+  gap: 0.4rem;
+  color: var(--text-muted);
+}
+.runner-steps li::before {
+  content: "…";
+  color: var(--amber);
+}
+.runner-steps li[data-state="passed"]::before {
+  content: "✓";
+  color: var(--mint-text);
+}
+.runner-steps li[data-state="failed"]::before {
+  content: "✕";
+  color: var(--coral);
+}
+.runner-step-label {
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.runner-step-time {
+  white-space: nowrap;
+}
+.runner-finding {
+  margin: 0.75rem 0 0;
+}
+.runner-finding p {
+  margin: 0 0 0.3rem;
+}
+.runner-message,
+.runner-output {
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #e7ecfa;
+  background: #0d1530;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.runner-fresh {
+  margin: 0.6rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Where a test runs: the panel's frame or a frame under the editor. While a test runs the frame is
+   Playwright's 1280×720, scaled to fit; the highlight is drawn here, outside the practice page. */
+.run-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.run-stage[data-running] {
+  flex: none;
+  height: var(--run-height);
+}
+.run-stage--inline {
+  margin: 0 0.75rem 0.75rem;
+  height: var(--run-height, 18rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.run-highlight {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border: 2px solid var(--mint);
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--mint) 25%, transparent);
+}
+.run-highlight[data-state="failed"] {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--coral) 25%, transparent);
+}
+.run-highlight-tag {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: -2px;
+  max-width: 28rem;
+  overflow: hidden;
+  padding: 1px 6px;
+  font: 600 0.72rem/1.4 var(--font-mono);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--on-mint);
+  background: var(--mint);
+  border-radius: 4px;
+}
+.run-highlight[data-state="failed"] .run-highlight-tag {
+  color: #fff;
+  background: var(--coral);
+}
+.run-highlight[data-tag="below"] .run-highlight-tag {
+  top: calc(100% + 4px);
+  bottom: auto;
+}
+.runner-check textarea {
+  display: block;
+  width: 100%;
+  margin: 0.4rem 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.runner-check .run-stage--inline {
+  margin: 0.75rem 0;
+}

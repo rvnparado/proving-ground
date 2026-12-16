@@ -72,7 +72,11 @@ function parseHints(dir, text) {
       if (!tiers[tier]) problems.push(`${where}: missing "### ${tier}"`);
     }
     if (tiers.Almost && !tiers.Almost.includes("____")) problems.push(`${where}: Almost must contain one ____ gap`);
+    // The browser runner's starter code names the test the task asks for: the first `test_…` in the task.
+    const test = task.match(/`(test_[a-z0-9_]+)`/)?.[1];
+    if (!test) problems.push(`${where}: the task must name its test in backticks, e.g. \`test_login_success\``);
     return {
+      test: test ?? "test_exercise",
       n: i + 1,
       title: m ? m[2].trim() : heading.trim(),
       task,
