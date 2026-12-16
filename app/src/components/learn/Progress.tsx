@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { MODULES } from "@/lib/modules";
@@ -88,6 +89,18 @@ export function ModuleStatus({ slug, n, total }: { slug: string; n: number; tota
   return (
     <span className="module-status" data-status={m?.status ?? ""} data-testid={T.moduleStatus(n)}>
       {statusLabel(m, total)}
+    </span>
+  );
+}
+
+/** The action a module card offers, from the learner's progress: Start, Continue, Review or Open. */
+export function ModuleCue({ slug, n }: { slug: string; n: number }) {
+  const status = useProgress()[slug]?.status;
+  const label = status === "done" ? "Review" : status === "skipped" ? "Open" : status === "started" ? "Continue" : "Start";
+  return (
+    <span className="module-cue">
+      <span data-testid={T.moduleCue(n)}>{label}</span>
+      <ArrowRight aria-hidden className="module-cue-arrow" />
     </span>
   );
 }
